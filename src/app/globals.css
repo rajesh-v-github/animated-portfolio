@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-foreground;
+  }
+
+  /* Subtle custom scrollbar for desktop browsers. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0b1120;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border: 2px solid #0b1120;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-spacing {
+    @apply relative py-16 sm:py-24;
+  }
+
+  .glass-panel {
+    @apply rounded-2xl border border-slate-800/80 bg-slate-900/50;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-accent to-success bg-clip-text text-transparent;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.22em] text-primary;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .mask-radial-fade {
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 30%, transparent 100%);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .typewriter-text {
+    clip-path: none;
+    animation: none;
+  }
+
+  .typewriter-caret {
+    left: 100%;
+    animation: none;
+  }
+
+  .animate-float-slow,
+  .animate-pulse-glow,
+  .animate-page-enter,
+  .animate-shimmer {
+    animation: none !important;
+  }
+}
+
+@layer components {
+  /* ---------------------------------------------------------------------------
+     Typewriter headline (CSS-only, so it paints on first frame and works
+     without JavaScript). The caret follows the reveal edge.
+  --------------------------------------------------------------------------- */
+  .typewriter {
+    position: relative;
+  }
+
+  .typewriter-text {
+    clip-path: inset(0 100% 0 0);
+    animation: typewriter-reveal var(--type-duration, 0.9s) steps(var(--type-steps, 20), end)
+      var(--type-delay, 0.25s) forwards;
+  }
+
+  .typewriter-caret {
+    position: absolute;
+    top: 0.12em;
+    bottom: 0.12em;
+    left: 0;
+    width: 0.06em;
+    min-width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #38bdf8, #06b6d4);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+    animation:
+      typewriter-caret var(--type-duration, 0.9s) steps(var(--type-steps, 20), end)
+        var(--type-delay, 0.25s) forwards,
+      caret-blink 1.05s steps(1, end) infinite;
+  }
+}
+
+@keyframes typewriter-reveal {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes typewriter-caret {
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+
+/* ---------------------------------------------------------------------------
+   Print styles — used by the /resume page.
+--------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .resume-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}
