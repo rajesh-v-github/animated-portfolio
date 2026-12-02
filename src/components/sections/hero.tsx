@@ -101,7 +101,7 @@ export function Hero() {
               {...entrance(0.85)}
               className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm sm:text-base"
             >
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-slate-500">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-slate-400">
                 Specialising in
               </span>
               <RotatingText
@@ -149,14 +149,14 @@ export function Hero() {
                 href={profile.emailHref}
                 className="focus-ring inline-flex items-center gap-2 rounded transition-colors hover:text-primary"
               >
-                <Mail className="h-4 w-4 text-slate-500" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-slate-400" aria-hidden="true" />
                 {profile.email}
               </a>
               <a
                 href={profile.phoneHref}
                 className="focus-ring inline-flex items-center gap-2 rounded transition-colors hover:text-primary"
               >
-                <Phone className="h-4 w-4 text-slate-500" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-slate-400" aria-hidden="true" />
                 {profile.phone}
               </a>
             </motion.div>

@@ -47,7 +47,7 @@ function RadialGauge({ id, score, label }: RadialGaugeProps) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-display text-sm font-semibold text-foreground">{label}</span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
           Level
         </span>
       </div>
@@ -129,7 +129,7 @@ export function Dashboard() {
           </ol>
         </motion.div>
 
-        <p className="mt-4 text-xs leading-relaxed text-slate-500">{dashboard.footnote}</p>
+        <p className="mt-4 text-xs leading-relaxed text-slate-400">{dashboard.footnote}</p>
       </div>
     </section>
   );

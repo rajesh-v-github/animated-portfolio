@@ -52,7 +52,7 @@ export function Experience() {
                   <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">
                     {item.period}
                   </p>
-                  <p className="mt-1 text-xs text-slate-500">{item.duration}</p>
+                  <p className="mt-1 text-xs text-slate-400">{item.duration}</p>
                 </div>
 
                 <span
@@ -83,7 +83,7 @@ export function Experience() {
                   </div>
 
                   <p className="mt-1 flex items-center gap-2 text-sm font-medium text-slate-300">
-                    <Icon name="Building2" className="h-4 w-4 text-slate-500" />
+                    <Icon name="Building2" className="h-4 w-4 text-slate-400" />
                     {item.company}
                   </p>
 

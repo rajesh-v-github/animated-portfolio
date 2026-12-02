@@ -37,7 +37,7 @@ export function Contact() {
                   <Icon name="Mail" className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-slate-500">Email</p>
+                  <p className="text-xs text-slate-400">Email</p>
                   <a
                     href={profile.emailHref}
                     className="focus-ring block truncate rounded text-sm font-medium text-foreground after:absolute after:inset-0"
@@ -56,7 +56,7 @@ export function Contact() {
                   <Icon name="Phone" className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-slate-500">Phone</p>
+                  <p className="text-xs text-slate-400">Phone</p>
                   <a
                     href={profile.phoneHref}
                     className="focus-ring block truncate rounded text-sm font-medium text-foreground after:absolute after:inset-0"
@@ -75,7 +75,7 @@ export function Contact() {
                   <Icon name="MapPin" className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-slate-500">Location</p>
+                  <p className="text-xs text-slate-400">Location</p>
                   <p className="truncate text-sm font-medium text-foreground">{profile.location}</p>
                 </div>
               </motion.div>
@@ -88,7 +88,7 @@ export function Contact() {
                   <LinkedInIcon className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-slate-500">LinkedIn</p>
+                  <p className="text-xs text-slate-400">LinkedIn</p>
                   {profile.linkedin ? (
                     <a
                       href={profile.linkedin}

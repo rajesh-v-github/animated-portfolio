@@ -118,7 +118,7 @@ export function Competencies() {
               >
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <p className="text-sm text-slate-400">{activeCategory.tagline}</p>
-                  <span className="font-mono text-xs text-slate-500">
+                  <span className="font-mono text-xs text-slate-400">
                     {activeCategory.skills.length} skills
                   </span>
                 </div>

@@ -39,7 +39,7 @@ function ProjectCard({ project }: { project: Project }) {
 
           <div className={cn("mt-6 grid gap-6", featured && "lg:grid-cols-2 lg:gap-10")}>
             <div>
-              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
                 Responsibilities
               </h4>
               <ul className="mt-3 space-y-2">
@@ -56,7 +56,7 @@ function ProjectCard({ project }: { project: Project }) {
             </div>
 
             <div>
-              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
                 Technologies
               </h4>
               <ul className="mt-3 flex flex-wrap gap-2" aria-label="Technologies">
@@ -70,7 +70,7 @@ function ProjectCard({ project }: { project: Project }) {
                 ))}
               </ul>
 
-              <h4 className="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">
+              <h4 className="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
                 Outcome
               </h4>
               <p className="mt-3 flex items-start gap-2.5 rounded-xl border border-success/20 bg-success/5 p-3.5 text-sm leading-relaxed text-slate-300">
@@ -115,7 +115,7 @@ export function Projects() {
           viewport={viewportOnce}
           className="mt-8 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-800/80 bg-slate-900/40 px-5 py-4"
         >
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
             Tools &amp; environment
           </span>
           {programTools.map((tool) => (

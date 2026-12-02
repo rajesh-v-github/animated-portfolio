@@ -153,7 +153,7 @@ export function ReleasePipelineCard() {
                         transition={{ duration: 0.25 }}
                         className={cn(
                           "flex h-9 w-9 items-center justify-center rounded-full",
-                          active ? "text-primary" : "text-slate-500",
+                          active ? "text-primary" : "text-slate-400",
                         )}
                       >
                         <StageIcon className="h-4 w-4" aria-hidden="true" />
@@ -177,7 +177,7 @@ export function ReleasePipelineCard() {
                   >
                     {stage.title}
                   </p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{stage.note}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-slate-400">{stage.note}</p>
                 </div>
               </div>
             );

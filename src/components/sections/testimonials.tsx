@@ -49,7 +49,7 @@ export function Testimonials() {
                 </span>
                 <div>
                   <p className="text-sm font-semibold text-foreground">{testimonial.name}</p>
-                  <p className="text-xs text-slate-500">{testimonial.role}</p>
+                  <p className="text-xs text-slate-400">{testimonial.role}</p>
                 </div>
               </figcaption>
             </motion.figure>

@@ -54,7 +54,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-slate-500">
+            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-slate-400">
               Navigation
             </h2>
             <ul className="mt-4 space-y-2.5">
@@ -80,7 +80,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-slate-500">
+            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-slate-400">
               Get in touch
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
@@ -106,7 +106,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800/80 pt-8 sm:flex-row sm:items-center">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             © {year} {profile.name}. All rights reserved.
           </p>
           <a

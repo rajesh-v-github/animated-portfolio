@@ -63,7 +63,7 @@ export function Education() {
                         {item.degree}
                       </h3>
                       {item.period ? (
-                        <span className="font-mono text-xs uppercase tracking-[0.14em] text-slate-500">
+                        <span className="font-mono text-xs uppercase tracking-[0.14em] text-slate-400">
                           {item.period}
                         </span>
                       ) : null}

@@ -51,7 +51,6 @@ export function Navbar() {
         <Link
           href="/"
           className="focus-ring group flex items-center gap-3 rounded-lg"
-          aria-label={`${profile.name} — home`}
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent font-display text-sm font-bold text-primary-foreground shadow-glow transition-transform duration-300 group-hover:scale-105">
             {profile.initials}

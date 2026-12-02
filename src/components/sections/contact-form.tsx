@@ -38,7 +38,7 @@ function validate(values: FormValues): FormErrors {
 }
 
 const fieldClassName =
-  "w-full rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm text-foreground placeholder:text-slate-500 transition-colors focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/30";
+  "w-full rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm text-foreground placeholder:text-slate-400 transition-colors focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/30";
 
 export function ContactForm() {
   const [values, setValues] = useState<FormValues>(initialValues);
@@ -236,7 +236,7 @@ export function ContactForm() {
                   </>
                 )}
               </button>
-              <p className="text-xs leading-relaxed text-slate-500">{contact.formNote}</p>
+              <p className="text-xs leading-relaxed text-slate-400">{contact.formNote}</p>
             </div>
           </motion.form>
         )}
