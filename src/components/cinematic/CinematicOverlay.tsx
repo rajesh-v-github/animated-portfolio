@@ -49,14 +49,14 @@ const fadeUp = {
 };
 
 const chapters = [
-  { id: "hero", label: "01 · Hero" },
-  { id: "kpi", label: "02 · KPIs" },
-  { id: "about", label: "03 · Bio Terminal" },
-  { id: "skills", label: "04 · Skills Galaxy" },
-  { id: "journey", label: "05 · Command Center" },
-  { id: "projects", label: "06 · 3D Gallery" },
-  { id: "why-hire", label: "07 · Why Hire Me" },
-  { id: "contact", label: "08 · Mission Control" },
+  { id: "hero", label: "Hero" },
+  { id: "kpi", label: "KPIs" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "journey", label: "Journey" },
+  { id: "projects", label: "Projects" },
+  { id: "why-hire", label: "Why Me" },
+  { id: "contact", label: "Contact" },
 ];
 
 const executiveKpis = [
@@ -149,21 +149,21 @@ export default function CinematicOverlay() {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <a
             href="#hero"
-            className="pointer-events-auto glass-panel px-4 py-2 rounded-full flex items-center gap-2.5 text-sm font-semibold tracking-wide"
+            className="pointer-events-auto glass-panel px-4 py-2 rounded-full flex items-center gap-2.5 text-sm font-semibold tracking-wide whitespace-nowrap shrink-0"
           >
-            <span className="w-2 h-2 rounded-full bg-[#00E5FF] animate-pulse shadow-[0_0_12px_#00E5FF]" />
+            <span className="w-2 h-2 rounded-full bg-rose-300 animate-pulse shadow-[0_0_12px_#FDA4AF]" />
             <span className="text-white">{profile.initials}</span>
-            <span className="hidden sm:inline text-rose-200/70 font-normal">
-              | {profile.title}
+            <span className="hidden md:inline text-rose-200/80 font-normal">
+              | Tech Lead – QA
             </span>
           </a>
 
-          <nav className="hidden xl:flex items-center gap-1 glass-panel px-3 py-1.5 rounded-full pointer-events-auto">
+          <nav className="hidden lg:flex items-center gap-1.5 glass-panel px-2.5 py-1.5 rounded-full pointer-events-auto">
             {chapters.map((ch) => (
               <a
                 key={ch.id}
                 href={`#${ch.id}`}
-                className="px-3 py-1.5 rounded-full text-xs font-medium text-rose-100/90 hover:text-rose-300 hover:bg-white/5 transition-colors"
+                className="px-3.5 py-1.5 rounded-full text-xs font-medium text-rose-100/90 hover:text-white hover:bg-[#E11D48]/30 border border-transparent hover:border-rose-300/30 transition-all whitespace-nowrap"
               >
                 {ch.label}
               </a>
