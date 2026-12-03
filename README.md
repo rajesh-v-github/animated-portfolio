@@ -1,199 +1,107 @@
-# Naveen Kondayagunta — Animated Portfolio
+# Naveen Kondayagunta — QA Tech Lead Portfolio
 
-A premium, production-ready portfolio site for **Naveen Kondayagunta — Tech Lead, Quality Assurance**
-(10+ years, insurance / financial services / customer communications). Built as an
-executive-grade engineering portfolio rather than a generic resume site: dark theme,
-glowing gradients, scroll-driven reveals, animated counters, particle field, and a
-printable one-page resume.
-
-**Stack:** Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 3 · Framer Motion · Lucide icons
-
----
+A cinematic, responsive portfolio for **Naveen Kondayagunta, Tech Lead – Quality Assurance**. The site combines a burgundy visual theme, a custom animated 3D backdrop, and interactive portfolio sections to present professional experience, skills, projects, and contact information.
 
 ## Features
 
-| Area | Details |
-| --- | --- |
-| Hero | CSS-only typewriter headline (word-by-word), rotating specialisation line, particle/constellation background, parallax glow, illustrative "Release validation" pipeline card |
-| Metrics | Count-up on scroll: 10+ years · 5 enterprise programs · 1000+ defects · multiple insurance platforms |
-| About | Animated overview with domain cards (Insurance, Financial Services, Customer Communications) and a 5-step "How I work" process rail |
-| Core competencies | ARIA tablist (arrow/Home/End keys) with hover-animated skill cards across Testing, Databases, Tools, Platforms, Professional Skills |
-| Experience | Vertical scroll-animated timeline: Sorano Technologies (current), Ebix Software, KL University |
-| Projects | Cards with Description · Responsibilities · Technologies · Outcomes: Physicians Mutual (PMI), YGS Group, Aetna, AAA Life, Hanover |
-| QA dashboard | SVG radial gauges animated with `whileInView` for functional, regression, business-rule, production and content validation plus insurance domain expertise |
-| Testimonials | Elegant placeholder cards (marked as placeholders) |
-| Education | M.Tech & B.Tech timeline, animated on scroll |
-| Contact | Contact card (email / phone with copy buttons, LinkedIn placeholder) + client-side validated form that opens a pre-filled `mailto:` — nothing is stored |
-| Resume | `/resume` printable sheet + downloadable one-page PDF in `public/` |
-| Extras | Scroll progress bar, sticky nav with active-section highlighting, mobile menu, JSON-LD, sitemap, robots, generated Open Graph image, `prefers-reduced-motion` support throughout |
+- **Cinematic 3D background** — An animated perspective grid, floating geometric nodes, sparkles, lighting, and subtle camera movement based on scroll and pointer position.
+- **Hero section** — Profile introduction, experience and location badges, navigation links, resume download, and calls to action. The photo frame tilts with pointer movement.
+- **Animated QA workflow** — A five-stage release validation panel that advances through requirement analysis, test design, execution, regression/content QA, and production sign-off.
+- **Performance dashboard** — Eight portfolio metrics covering experience, projects, automation/regression, defects, tools, clients, industries, and QA frameworks.
+- **About section** — A typewriter-style profile terminal and cards for insurance, financial services, and customer communications.
+- **Skills gallery** — Interactive skill chips grouped into Testing, Databases, Tools, Platforms, and Professional Skills.
+- **Career timeline** — Experience cards with roles, employers, dates, summaries, and responsibilities.
+- **Project gallery** — Project cards open a detail modal with project descriptions, responsibilities, and outcomes.
+- **Why hire me** — Cards highlighting problem solving, regression, leadership, quality ownership, innovation, and continuous learning.
+- **Education and credentials** — Education cards in the credentials section.
+- **Contact panel** — Direct email and phone links, location, and a resume download.
+- **Resume page** — `/resume` presents a print-friendly resume with print and PDF download controls.
+- **Navigation and interaction styling** — A fixed chapter navigation on desktop (hidden on smaller screens), persistent brand and resume links, and cyan/blue glow hover effects on selected controls.
+- **SEO support** — Page metadata, Open Graph and Twitter metadata, Person JSON-LD, `sitemap.xml`, and `robots.txt`.
 
-**Design tokens** (see `tailwind.config.ts`): background `#0B1120`, primary `#38BDF8`,
-accent `#06B6D4`, success `#10B981`, text `#F8FAFC`, secondary text `#CBD5E1`.
+## Technology
 
----
+### Application
 
-## Quick start
+- **Next.js 15.5** with the App Router
+- **React 19**
+- **TypeScript 5.9**
+- **Node.js 18.18 or newer**
+
+### UI, motion, and 3D
+
+- **Tailwind CSS 3.4** for layout and utility styling
+- **Custom CSS** for the burgundy theme, glass panels, gradients, glow effects, and animation keyframes
+- **Framer Motion 14** for entrance, scroll-triggered, and interactive UI animations
+- **Three.js 0.187**, rendered in React with **React Three Fiber 9** and **Drei 10**
+- **Lucide React** for interface icons
+- Self-hosted **Inter**, **Sora**, and **JetBrains Mono** variable fonts
+
+The background uses a WebGL canvas dynamically imported without server-side rendering. It is built from Three.js scene elements in `src/components/three/PortfolioCanvas.tsx`; it is not a third-party background video or image.
+
+### Build and supporting packages
+
+- **ESLint 9** for linting
+- **PostCSS** and **Autoprefixer** for CSS processing
+- **PDFKit** and **tsx** for generating the downloadable resume PDF
+- `clsx` and `tailwind-merge` utilities are available in the project
+
+## Getting started
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev
 ```
 
-Production build:
+Open [http://localhost:3000](http://localhost:3000).
+
+### Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run TypeScript without emitting files |
+| `npm run resume:generate` | Generate the resume PDF from portfolio data |
+
+Set `NEXT_PUBLIC_SITE_URL` to the canonical deployed URL when deploying. It is used by site metadata, the sitemap, and robots configuration. If it is not set, the site configuration falls back to `https://animated-portfolio.vercel.app`.
+
+## Content and project layout
+
+Most portfolio profile, skills, experience, projects, and education content is defined in `src/data/portfolio.ts`. The active homepage is composed in `src/app/page.tsx`, with its portfolio sections and interactions in `src/components/cinematic/CinematicOverlay.tsx`.
+
+```text
+src/
+├── app/
+│   ├── page.tsx                 # Home page and dynamically loaded 3D canvas
+│   ├── layout.tsx               # Root layout, fonts, metadata, JSON-LD
+│   ├── globals.css              # Global theme and visual effects
+│   ├── resume/page.tsx          # Print-friendly resume
+│   ├── sitemap.ts
+│   └── robots.ts
+├── components/
+│   ├── cinematic/               # Active home-page content and interactions
+│   ├── three/                   # Three.js / React Three Fiber background
+│   ├── layout/                  # Shared layout components
+│   ├── motion/                  # Motion configuration and variants
+│   ├── sections/                # Reusable portfolio section components
+│   └── ui/                      # Shared UI components
+└── data/
+    └── portfolio.ts             # Portfolio content and site configuration
+
+scripts/
+└── generate-resume.ts           # Resume PDF generator
+```
+
+## Production
+
+Build and run the production app with:
 
 ```bash
 npm run build
 npm start
 ```
 
-### Scripts
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` | Production build (static prerender of all routes) |
-| `npm start` | Serve the production build |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | TypeScript (`tsc --noEmit`) |
-| `npm run resume:generate` | Rebuild `public/Naveen-Kondayagunta-Resume.pdf` from `src/data/portfolio.ts` |
-
-### Environment variables
-
-Copy `.env.example` to `.env.local` (optional — sensible defaults are built in):
-
-```bash
-NEXT_PUBLIC_SITE_URL=https://your-domain.example
-```
-
-Used for canonical URLs, Open Graph tags, `sitemap.xml` and `robots.txt`.
-If unset it falls back to `https://animated-portfolio.vercel.app`.
-
----
-
-## Editing content
-
-**All copy lives in one file: [`src/data/portfolio.ts`](src/data/portfolio.ts).**
-That includes the profile, summary, skills, experience, projects, education, metrics,
-testimonials, FAQ-style notes and contact details. Section components only render it.
-
-Notes:
-
-- Items flagged with `VERIFY` in `portfolio.ts` were inferred from the brief and should be
-  confirmed with the candidate before publishing.
-- `profile.linkedin` is `null` on purpose — the LinkedIn card shows a "placeholder" badge
-  until a real URL is added.
-- The contact form opens the visitor's mail client (`mailto:`); there is no backend and no data
-  is stored.
-
-### Regenerating the resume PDF
-
-```bash
-npm run resume:generate   # writes public/Naveen-Kondayagunta-Resume.pdf (1 page)
-```
-
----
-
-## Project structure
-
-```
-animated-portfolio/
-├── public/
-│   └── Naveen-Kondayagunta-Resume.pdf     # generated one-page resume
-├── scripts/
-│   └── generate-resume.ts                 # pdfkit resume builder
-└── src/
-    ├── app/
-    │   ├── layout.tsx                     # fonts, metadata, JSON-LD, MotionProvider
-    │   ├── page.tsx                       # all ten sections
-    │   ├── template.tsx                   # route transition (page-enter)
-    │   ├── globals.css                    # theme, layers, keyframes, print styles
-    │   ├── resume/page.tsx                # printable resume sheet
-    │   ├── opengraph-image.tsx            # generated OG card
-    │   ├── sitemap.ts · robots.ts · icon.svg
-    │   └── fonts/                         # self-hosted Inter / Sora / JetBrains Mono
-    ├── components/
-    │   ├── layout/                        # navbar, footer, scroll progress
-    │   ├── motion/                        # shared variants, MotionProvider
-    │   ├── sections/                      # hero … contact (one file per section)
-    │   └── ui/                            # counters, typewriter, particles, cards, icons
-    ├── data/portfolio.ts                  # ← single source of content
-    └── lib/utils.ts
-```
-
----
-
-## Deployment
-
-The build is a fully static Next.js app (no server-only APIs), so any Node or
-static-friendly host works.
-
-### Vercel (recommended)
-
-1. Push the repo to GitHub (see below).
-2. In Vercel: **Add New → Project** → import the repository.
-3. Framework preset auto-detects **Next.js** — no extra build settings required.
-4. Optionally add `NEXT_PUBLIC_SITE_URL` under *Environment Variables* (Settings → Environment
-   Variables) to match your production domain.
-5. Deploy. Every push to `main` redeploys automatically.
-
-> The project `animated-portfolio` already exists in the team's Vercel account
-> (`prj_440NTDgIzGNEkUnIG8K7aDMxdv76`) with deployments intentionally **disabled** — import the
-> repo there and enable deploy when ready.
-
-### Anywhere else
-
-```bash
-# Node server (VPS, Railway, Render, Docker …)
-npm ci && npm run build && npm start      # listens on PORT (default 3000)
-
-# Static export (GitHub Pages, S3/CloudFront, nginx …)
-#   next.config.ts → add:  output: "export"
-npm run build                              # emits ./out
-# copy ./out to your static host
-```
-
-Docker example:
-
-```dockerfile
-FROM node:22-alpine AS build
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN npm run build
-
-FROM node:22-alpine
-WORKDIR /app
-COPY --from=build /app/.next ./.next
-COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/public ./public
-COPY --from=build /app/package.json ./
-EXPOSE 3000
-CMD ["npm", "start"]
-```
-
-### Post-deploy checklist
-
-- [ ] Set `NEXT_PUBLIC_SITE_URL` to the real domain, then confirm `/sitemap.xml` and `/robots.txt`.
-- [ ] Open `/resume` and hit **Download PDF** — verify the one-pager.
-- [ ] Run Lighthouse (mobile) on `/`: target **performance ≥ 90** — the app is statically
-      prerendered with self-hosted fonts, so the homepage ships ~201 kB first-load JS.
-- [ ] Tab through the page: skip link, skills tablist and form fields should all be reachable.
-- [ ] Check the OG card on Twitter/LinkedIn debuggers.
-
----
-
-## Accessibility & performance notes
-
-- `MotionProvider` wraps the tree with `MotionConfig reducedMotion="user"`; CSS keyframes,
-  the typewriter, counters and the particle field all honour `prefers-reduced-motion`.
-- Semantics: one `h1`, labelled sections, skip-to-content link, ARIA tablist for skills,
-  `role="status"` form feedback, `aria-invalid` on errored inputs.
-- Fonts are self-hosted (no third-party font requests); the particle canvas caps particle
-  count by viewport area/DPR and pauses when off-screen.
-- Verified with headless Chromium at 1440×900, 820×1180 and 390×844: zero console/page/request
-  errors, no horizontal overflow, menu/tabs/form/resume flows all exercised.
-
-## License
-
-Private — all rights reserved by the site owner.
+The app can be deployed to a Next.js-compatible host. Configure `NEXT_PUBLIC_SITE_URL` to the public site URL before deployment so generated SEO URLs point to the correct domain.

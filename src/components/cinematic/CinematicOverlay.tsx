@@ -189,7 +189,7 @@ export default function CinematicOverlay() {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <a
             href="#hero"
-            className="pointer-events-auto glass-panel px-4 py-2 rounded-full flex items-center gap-2.5 text-sm font-semibold tracking-wide whitespace-nowrap shrink-0"
+            className="pointer-events-auto glass-panel blue-glow-hover px-4 py-2 rounded-full flex items-center gap-2.5 text-sm font-semibold tracking-wide whitespace-nowrap shrink-0"
           >
             <span className="w-2 h-2 rounded-full bg-rose-300 animate-pulse shadow-[0_0_12px_#FDA4AF]" />
             <span className="text-white">{profile.initials}</span>
@@ -198,12 +198,12 @@ export default function CinematicOverlay() {
             </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-1.5 glass-panel px-2.5 py-1.5 rounded-full pointer-events-auto">
+          <nav className="hidden md:flex items-center gap-1.5 glass-panel blue-glow-hover px-2.5 py-1.5 rounded-full pointer-events-auto">
             {chapters.map((ch) => (
               <a
                 key={ch.id}
                 href={`#${ch.id}`}
-                className="px-3.5 py-1.5 rounded-full text-xs font-medium text-rose-100/90 hover:text-white hover:bg-[#E11D48]/30 border border-transparent hover:border-rose-300/30 transition-all whitespace-nowrap"
+                className="px-3.5 py-1.5 rounded-full text-xs font-medium text-rose-100/90 border border-transparent transition-all whitespace-nowrap blue-glow-hover"
               >
                 {ch.label}
               </a>
@@ -214,7 +214,7 @@ export default function CinematicOverlay() {
             href={profile.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="pointer-events-auto glass-panel px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-rose-300 hover:text-white flex items-center gap-2 transition-all"
+            className="pointer-events-auto glass-panel blue-glow-hover px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-cyan-200 flex items-center gap-2 transition-all"
           >
             <Download className="w-4 h-4" />
             <span>Resume</span>
@@ -222,19 +222,19 @@ export default function CinematicOverlay() {
         </div>
       </header>
 
-      {/* 1. HERO SECTION — LEFT INFO + RIGHT 3D HOLOGRAPHIC IDENTITY CARD */}
+      {/* 1. HERO SECTION — THREE-COLUMN INTRO */}
       <section
         id="hero"
-        className="min-h-screen flex items-center pt-24 pb-16 px-4 sm:px-8 max-w-7xl mx-auto"
+        className="flex items-center pt-24 pb-8 px-4 sm:px-8 max-w-7xl mx-auto"
       >
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
+        <div className="grid items-start gap-10 w-full lg:grid-cols-3 lg:gap-8">
           {/* LEFT SIDE */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs font-semibold text-rose-300 tracking-widest uppercase"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs font-semibold text-rose-300 tracking-widest uppercase blue-glow-hover"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Future-Ready Quality Engineering
@@ -244,7 +244,7 @@ export default function CinematicOverlay() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.15 }}
-              className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.05]"
+              className="text-4xl sm:text-6xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight text-white leading-[1.05]"
             >
               {profile.name.split(" ")[0]}{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-[#E11D48] to-amber-300">
@@ -278,14 +278,14 @@ export default function CinematicOverlay() {
             >
               <a
                 href="#kpi"
-                className="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#E11D48] to-[#800020] text-white font-bold text-sm shadow-[0_0_28px_rgba(0,229,255,0.45)] hover:shadow-[0_0_40px_rgba(124,58,237,0.7)] transition-all flex items-center gap-2"
+                className="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#E11D48] to-[#800020] text-white font-bold text-sm shadow-[0_0_28px_rgba(0,229,255,0.45)] transition-all flex items-center gap-2 blue-glow-hover"
               >
                 <span>Explore Executive Profile</span>
                 <ArrowDown className="w-4 h-4 animate-bounce" />
               </a>
               <a
                 href="#contact"
-                className="px-7 py-3.5 rounded-full glass-panel text-sm font-semibold text-white hover:text-rose-300 transition-all"
+                className="px-7 py-3.5 rounded-full glass-panel text-sm font-semibold text-white transition-all blue-glow-hover"
               >
                 Mission Control
               </a>
@@ -297,20 +297,18 @@ export default function CinematicOverlay() {
               transition={{ duration: 0.8, delay: 0.75 }}
               className="flex flex-wrap gap-3 pt-2"
             >
-              <span className="px-3.5 py-1.5 rounded-full glass-panel text-xs text-rose-100/90">
+              <span className="px-3.5 py-1.5 rounded-full glass-panel text-xs text-rose-100/90 blue-glow-hover">
                 <strong className="text-rose-300">{profile.yearsOfExperience}+ Years</strong> Experience
               </span>
-              <span className="px-3.5 py-1.5 rounded-full glass-panel text-xs text-rose-100/90 flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#EC4899]" />
+              <span className="px-3.5 py-1.5 rounded-full glass-panel text-xs text-rose-100/90 flex items-center gap-1.5 blue-glow-hover">
+                <MapPin className="w-3.5 h-3.5 text-[#00E5FF]" />
                 {profile.location}
               </span>
             </motion.div>
           </div>
 
-          {/* RIGHT SIDE — PHOTO FRAME + RELEASE VALIDATION PANEL */}
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-6 items-center">
-            {/* 3D HOLOGRAPHIC IDENTITY CARD WITH EXACT PHOTO */}
-            <motion.div
+          {/* 3D HOLOGRAPHIC IDENTITY CARD WITH EXACT PHOTO */}
+          <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.9, delay: 0.3 }}
@@ -320,14 +318,14 @@ export default function CinematicOverlay() {
                 transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
                 transition: "transform 0.18s ease-out",
               }}
-              className="relative w-full max-w-[320px] mx-auto rounded-3xl p-1.5 bg-gradient-to-br from-rose-300 via-[#E11D48] to-amber-300 neon-pulse-border"
+              className="relative w-full h-[420px] rounded-3xl p-1.5 bg-gradient-to-br from-rose-300 via-[#E11D48] to-amber-300 neon-pulse-border"
             >
-              <div className="relative rounded-[22px] bg-[#2B020C] overflow-hidden p-3.5">
+              <div className="relative rounded-[22px] bg-[#2B020C] overflow-hidden p-3.5 h-full">
                 {/* Holographic Scan Line */}
                 <div className="absolute inset-x-0 h-20 bg-gradient-to-b from-transparent via-[#00E5FF]/25 to-transparent pointer-events-none z-20 holo-scan-line" />
 
                 {/* Exact Uploaded Pro Photograph */}
-                <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-rose-300/20">
+                <div className="relative w-full h-full rounded-2xl overflow-hidden border border-rose-300/20">
                   <img
                     src="/naveen-pro.png"
                     alt="Naveen Kondayagunta"
@@ -345,25 +343,25 @@ export default function CinematicOverlay() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+          </motion.div>
 
-            {/* RELEASE VALIDATION — QA WORKFLOW PANEL */}
-            <motion.div
+          {/* RELEASE VALIDATION — QA WORKFLOW PANEL */}
+          <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.45 }}
-              className="relative gradient-border-card rounded-3xl p-5 w-full max-w-[360px] mx-auto"
+              className="relative gradient-border-card rounded-3xl p-4 w-full h-[420px]"
             >
               <motion.div
                 animate={{ y: [0, -5, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -top-3.5 right-4 px-3 py-1 rounded-full glass-panel text-[11px] font-medium text-rose-200 flex items-center gap-1.5 border border-rose-300/40 shadow-[0_0_16px_rgba(225,29,72,0.35)]"
+                className="absolute -top-3.5 right-4 px-3 py-1 rounded-full glass-panel blue-glow blue-glow-hover text-[11px] font-medium flex items-center gap-1.5"
               >
-                <ShieldCheck className="w-3.5 h-3.5 text-rose-300 animate-pulse" />
+                <ShieldCheck className="w-3.5 h-3.5 text-cyan-300 animate-pulse" />
                 <span>Business rules verified</span>
               </motion.div>
 
-              <div className="flex items-start justify-between gap-2 mb-5 pt-1">
+              <div className="flex items-start justify-between gap-2 mb-4 pt-1">
                 <div>
                   <span className="inline-block px-2 py-0.5 rounded bg-[#E11D48]/20 border border-rose-300/25 text-[10px] font-mono tracking-widest uppercase text-rose-200">
                     Release Validation
@@ -376,7 +374,7 @@ export default function CinematicOverlay() {
                 </span>
               </div>
 
-              <div className="space-y-3.5 relative">
+              <div className="space-y-3 relative">
                 {qaWorkflowSteps.map((step, idx) => {
                   const Icon = step.icon;
                   const isActive = idx === activeStep;
@@ -413,7 +411,7 @@ export default function CinematicOverlay() {
                 })}
               </div>
 
-              <div className="mt-5 pt-3 border-t border-rose-300/15">
+              <div className="mt-4 pt-3 border-t border-rose-300/15">
                 <div className="flex items-center justify-between text-[11px] text-rose-200/80 mb-1.5">
                   <span>Progress</span>
                   <span className="font-mono font-semibold text-white">
@@ -427,13 +425,12 @@ export default function CinematicOverlay() {
                   />
                 </div>
               </div>
-            </motion.div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* 2. EXECUTIVE KPI DASHBOARD (2 ROWS x 4 COLUMNS) */}
-      <section id="kpi" className="py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+      <section id="kpi" className="py-10 sm:py-12 px-4 sm:px-8 max-w-7xl mx-auto">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -475,7 +472,7 @@ export default function CinematicOverlay() {
       </section>
 
       {/* 3. ABOUT ME — DIGITAL BIO TERMINAL */}
-      <section id="about" className="py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+      <section id="about" className="py-10 sm:py-12 px-4 sm:px-8 max-w-7xl mx-auto">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -532,13 +529,13 @@ export default function CinematicOverlay() {
       </section>
 
       {/* 4. SKILLS GALAXY */}
-      <section id="skills" className="py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+      <section id="skills" className="py-10 sm:py-12 px-4 sm:px-8 max-w-7xl mx-auto">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeUp}
-          className="mb-12"
+          className="mb-8"
         >
           <span className="text-xs font-mono tracking-widest uppercase text-rose-300">
             Skills Galaxy
@@ -548,7 +545,7 @@ export default function CinematicOverlay() {
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           {skillCategories.map((cat, idx) => (
             <motion.div
               key={cat.id}
@@ -557,13 +554,15 @@ export default function CinematicOverlay() {
               whileInView="visible"
               viewport={{ once: true, amount: 0.15 }}
               variants={fadeUp}
-              className="glass-panel p-6 rounded-2xl flex flex-col gap-4"
+              className={`glass-panel p-5 rounded-2xl flex flex-col gap-3 ${
+                cat.id === "testing" ? "sm:col-span-2" : ""
+              }`}
             >
               <div>
                 <h3 className="text-lg font-semibold text-white">{cat.label}</h3>
                 <p className="text-xs text-rose-200/70 mt-1">{cat.tagline}</p>
               </div>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 {cat.skills.map((skill) => {
                   const isHovered = hoveredSkill === skill.name;
                   return (
@@ -573,7 +572,7 @@ export default function CinematicOverlay() {
                       onMouseEnter={() => setHoveredSkill(skill.name)}
                       onMouseLeave={() => setHoveredSkill(null)}
                       title={skill.description}
-                      className={`px-3.5 py-2 rounded-full text-xs font-medium transition-all duration-300 border ${
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 border ${
                         isHovered
                           ? "scale-110 bg-gradient-to-r from-[#00E5FF]/30 to-[#7C3AED]/30 border-[#00E5FF] text-white shadow-[0_0_20px_rgba(0,229,255,0.5)]"
                           : "bg-white/5 border-rose-300/20 text-rose-100/90 hover:border-[#00E5FF]/50"
@@ -590,7 +589,7 @@ export default function CinematicOverlay() {
       </section>
 
       {/* 5. CAREER COMMAND CENTER */}
-      <section id="journey" className="py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+      <section id="journey" className="py-10 sm:py-12 px-4 sm:px-8 max-w-7xl mx-auto">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -647,7 +646,7 @@ export default function CinematicOverlay() {
       </section>
 
       {/* 6. 3D PROJECT GALLERY (CLICKABLE MODAL) */}
-      <section id="projects" className="py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+      <section id="projects" className="py-10 sm:py-12 px-4 sm:px-8 max-w-7xl mx-auto">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -709,7 +708,7 @@ export default function CinematicOverlay() {
       </section>
 
       {/* 7. WHY HIRE ME + CERTIFICATE VAULT */}
-      <section id="why-hire" className="py-24 px-4 sm:px-8 max-w-7xl mx-auto space-y-20">
+      <section id="why-hire" className="py-10 sm:py-12 px-4 sm:px-8 max-w-7xl mx-auto space-y-12">
         <div>
           <motion.div
             initial="hidden"
@@ -796,7 +795,7 @@ export default function CinematicOverlay() {
       </section>
 
       {/* 8. MISSION CONTROL PANEL (CONTACT) */}
-      <section id="contact" className="py-24 px-4 sm:px-8 max-w-5xl mx-auto">
+      <section id="contact" className="py-10 sm:py-12 px-4 sm:px-8 max-w-5xl mx-auto">
         <motion.div
           initial="hidden"
           whileInView="visible"
