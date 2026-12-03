@@ -24,6 +24,10 @@ import {
   BookOpen,
   X,
   ExternalLink,
+  ClipboardList,
+  Bug,
+  RefreshCw,
+  Rocket,
 } from "lucide-react";
 import {
   profile,
@@ -267,8 +271,9 @@ export default function CinematicOverlay() {
             </motion.div>
           </div>
 
-          {/* RIGHT SIDE — 3D HOLOGRAPHIC IDENTITY CARD WITH EXACT PHOTO */}
-          <div className="lg:col-span-5 flex justify-center">
+          {/* RIGHT SIDE — PHOTO FRAME + RELEASE VALIDATION PANEL */}
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-6 items-center">
+            {/* 3D HOLOGRAPHIC IDENTITY CARD WITH EXACT PHOTO */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -279,9 +284,9 @@ export default function CinematicOverlay() {
                 transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
                 transition: "transform 0.18s ease-out",
               }}
-              className="relative w-full max-w-[360px] rounded-3xl p-1.5 bg-gradient-to-br from-rose-300 via-[#E11D48] to-amber-300 neon-pulse-border"
+              className="relative w-full max-w-[320px] mx-auto rounded-3xl p-1.5 bg-gradient-to-br from-rose-300 via-[#E11D48] to-amber-300 neon-pulse-border"
             >
-              <div className="relative rounded-[22px] bg-[#2B020C] overflow-hidden p-4">
+              <div className="relative rounded-[22px] bg-[#2B020C] overflow-hidden p-3.5">
                 {/* Holographic Scan Line */}
                 <div className="absolute inset-x-0 h-20 bg-gradient-to-b from-transparent via-[#00E5FF]/25 to-transparent pointer-events-none z-20 holo-scan-line" />
 
@@ -302,6 +307,84 @@ export default function CinematicOverlay() {
                       Verified
                     </span>
                   </div>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* RELEASE VALIDATION — QA WORKFLOW PANEL */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.45 }}
+              className="relative gradient-border-card rounded-3xl p-5 w-full max-w-[360px] mx-auto"
+            >
+              <div className="absolute -top-3.5 right-4 px-3 py-1 rounded-full glass-panel text-[11px] font-medium text-rose-200 flex items-center gap-1.5 border border-rose-300/30">
+                <ShieldCheck className="w-3.5 h-3.5 text-rose-300" />
+                <span>Business rules verified</span>
+              </div>
+
+              <div className="flex items-start justify-between gap-2 mb-5 pt-1">
+                <div>
+                  <span className="inline-block px-2 py-0.5 rounded bg-[#E11D48]/20 border border-rose-300/25 text-[10px] font-mono tracking-widest uppercase text-rose-200">
+                    Release Validation
+                  </span>
+                  <h3 className="text-lg font-bold text-white mt-1">QA workflow</h3>
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-medium text-emerald-300 flex items-center gap-1.5 shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  In validation
+                </span>
+              </div>
+
+              <div className="space-y-3.5 relative">
+                {qaWorkflowSteps.map((step, idx) => {
+                  const Icon = step.icon;
+                  const isActive = idx === activeStep;
+                  const isDone = idx < activeStep;
+                  return (
+                    <div
+                      key={step.title}
+                      onClick={() => setActiveStep(idx)}
+                      className={`flex items-start gap-3 cursor-pointer transition-all duration-300 ${
+                        isActive ? "opacity-100 scale-[1.01]" : isDone ? "opacity-80" : "opacity-55 hover:opacity-85"
+                      }`}
+                    >
+                      <div
+                        className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-all duration-300 ${
+                          isActive
+                            ? "bg-[#E11D48]/30 border-rose-300 text-white shadow-[0_0_16px_rgba(225,29,72,0.55)]"
+                            : isDone
+                            ? "bg-rose-500/15 border-rose-300/40 text-rose-200"
+                            : "bg-white/5 border-rose-300/20 text-rose-200/70"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className={`text-xs font-semibold ${isActive ? "text-white" : "text-rose-100"}`}>
+                          {step.title}
+                        </div>
+                        <div className="text-[11px] text-rose-200/70 leading-snug">
+                          {step.desc}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-5 pt-3 border-t border-rose-300/15">
+                <div className="flex items-center justify-between text-[11px] text-rose-200/80 mb-1.5">
+                  <span>Progress</span>
+                  <span className="font-mono font-semibold text-white">
+                    {(activeStep + 1) * 20}%
+                  </span>
+                </div>
+                <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#E11D48] via-rose-400 to-amber-300 transition-all duration-500"
+                    style={{ width: `${(activeStep + 1) * 20}%` }}
+                  />
                 </div>
               </div>
             </motion.div>
