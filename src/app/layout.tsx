@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
-import { Footer } from "@/components/layout/footer";
-import { Navbar } from "@/components/layout/navbar";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { profile, siteConfig } from "@/data/portfolio";
@@ -116,9 +114,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
         <MotionProvider>
           <ScrollProgress />
-          <Navbar />
           <main id="main-content">{children}</main>
-          <Footer />
         </MotionProvider>
 
         <script
