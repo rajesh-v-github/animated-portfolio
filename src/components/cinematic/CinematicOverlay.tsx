@@ -198,7 +198,7 @@ export default function CinematicOverlay() {
             </span>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-1.5 glass-panel px-2.5 py-1.5 rounded-full pointer-events-auto">
+          <nav className="hidden md:flex items-center gap-1.5 glass-panel px-2.5 py-1.5 rounded-full pointer-events-auto">
             {chapters.map((ch) => (
               <a
                 key={ch.id}
