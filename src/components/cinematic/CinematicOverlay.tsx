@@ -113,11 +113,47 @@ const whyHireItems = [
   },
 ];
 
+const qaWorkflowSteps = [
+  {
+    title: "Requirement Analysis",
+    desc: "Business rules mapped to test conditions",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Test Design & Data",
+    desc: "Scenarios, cases and test data prepared",
+    icon: ClipboardList,
+  },
+  {
+    title: "Execution & Defects",
+    desc: "Functional, integration and end-to-end runs",
+    icon: Bug,
+  },
+  {
+    title: "Regression & Content QA",
+    desc: "Generated documents and layouts verified",
+    icon: RefreshCw,
+  },
+  {
+    title: "Production Sign-off",
+    desc: "Staging and production verification complete",
+    icon: Rocket,
+  },
+];
+
 export default function CinematicOverlay() {
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
   const [typedText, setTypedText] = useState("");
+  const [activeStep, setActiveStep] = useState(1);
+
+  useEffect(() => {
+    const stepTimer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % qaWorkflowSteps.length);
+    }, 2800);
+    return () => clearInterval(stepTimer);
+  }, []);
 
   const fullBioLine =
     "INITIALIZING_PROFILE // NAVEEN_KONDAYAGUNTA :: TECH_LEAD_QA :: 10+_YEARS_EXPERIENCE :: STATUS: READY_FOR_IMPACT";
