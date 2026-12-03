@@ -354,10 +354,14 @@ export default function CinematicOverlay() {
               transition={{ duration: 0.9, delay: 0.45 }}
               className="relative gradient-border-card rounded-3xl p-5 w-full max-w-[360px] mx-auto"
             >
-              <div className="absolute -top-3.5 right-4 px-3 py-1 rounded-full glass-panel text-[11px] font-medium text-rose-200 flex items-center gap-1.5 border border-rose-300/30">
-                <ShieldCheck className="w-3.5 h-3.5 text-rose-300" />
+              <motion.div
+                animate={{ y: [0, -5, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -top-3.5 right-4 px-3 py-1 rounded-full glass-panel text-[11px] font-medium text-rose-200 flex items-center gap-1.5 border border-rose-300/40 shadow-[0_0_16px_rgba(225,29,72,0.35)]"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-rose-300 animate-pulse" />
                 <span>Business rules verified</span>
-              </div>
+              </motion.div>
 
               <div className="flex items-start justify-between gap-2 mb-5 pt-1">
                 <div>
