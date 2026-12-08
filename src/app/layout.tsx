@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { MotionProvider } from "@/components/motion/motion-provider";
-import { profile, siteConfig } from "@/data/portfolio";
+import { getCurrentSite } from "@/lib/sites";
 
 import "./globals.css";
 
@@ -29,77 +29,105 @@ const jetbrainsMono = localFont({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: siteConfig.title,
-    template: `%s | ${profile.name}`,
-  },
-  description: siteConfig.description,
-  keywords: [
-    "Naveen Kondayagunta",
-    "Quality Assurance",
-    "QA Tech Lead",
-    "Senior QA Analyst",
-    "Manual Testing",
-    "Insurance Domain",
-    "Production Validation",
-    "Business Rule Validation",
-    "Hyderabad",
-  ],
-  authors: [{ name: profile.name, url: siteConfig.url }],
-  creator: profile.name,
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteConfig.url,
-    siteName: `${profile.name} — QA Portfolio`,
-    title: siteConfig.title,
-    description: siteConfig.description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getCurrentSite();
+  const profile = site.profile;
 
-export const viewport: Viewport = {
-  themeColor: "#0B1120",
-  colorScheme: "dark",
-  width: "device-width",
-  initialScale: 1,
-};
+  return {
+    metadataBase: new URL(site.url),
+    title: {
+      default: site.title,
+      template: `%s | ${profile?.name ?? site.name}`,
+    },
+    description: site.description,
+    keywords: profile
+      ? [
+          profile.name,
+          "Quality Assurance",
+          "QA Tech Lead",
+          "Senior QA Analyst",
+          "Manual Testing",
+          "Insurance Domain",
+          "Production Validation",
+          "Business Rule Validation",
+          "Hyderabad",
+        ]
+      : ["Portfolio B", "Cinematic Portfolio", "Professional Profile"],
+    authors: profile ? [{ name: profile.name, url: site.url }] : undefined,
+    creator: profile?.name ?? site.name,
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      url: site.url,
+      siteName: `${profile?.name ?? site.name} — ${
+        profile ? "QA Portfolio" : "Cinematic Portfolio"
+      }`,
+      title: site.title,
+      description: site.description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: site.title,
+      description: site.description,
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+  };
+}
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  jobTitle: profile.title,
-  email: profile.emailHref,
-  telephone: profile.phone,
-  url: siteConfig.url,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Hyderabad",
-    addressCountry: "IN",
-  },
-  knowsAbout: [
-    "Manual Testing",
-    "Functional Testing",
-    "Regression Testing",
-    "Business Rule Validation",
-    "Production Validation",
-    "Insurance Domain",
-    "Customer Communications",
-  ],
-};
+export async function generateViewport(): Promise<Viewport> {
+  const site = await getCurrentSite();
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+  return {
+    themeColor: site.themeColor,
+    colorScheme: "dark",
+    width: "device-width",
+    initialScale: 1,
+  };
+}
+
+export default async function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const site = await getCurrentSite();
+  const profile = site.profile;
+
+  const structuredData = profile
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: profile.name,
+        jobTitle: profile.title,
+        email: profile.emailHref,
+        telephone: profile.phone,
+        url: site.url,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Hyderabad",
+          addressCountry: "IN",
+        },
+        knowsAbout: [
+          "Manual Testing",
+          "Functional Testing",
+          "Regression Testing",
+          "Business Rule Validation",
+          "Production Validation",
+          "Insurance Domain",
+          "Customer Communications",
+        ],
+      }
+    : {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: site.name,
+        url: site.url,
+        description: site.description,
+      };
+
   return (
     <html lang="en" className="dark">
       <body
@@ -119,7 +147,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
 
         {/* Without JavaScript the typewriter headline would stay clipped. */}

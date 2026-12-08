@@ -95,6 +95,49 @@ scripts/
 └── generate-resume.ts           # Resume PDF generator
 ```
 
+## Multi-domain setup
+
+The same Next.js project can serve two independent portfolio experiences from one Vercel project:
+
+- **Site A** is the existing Naveen Kondayagunta portfolio. Every unknown or existing hostname continues to resolve to Site A, so current production aliases keep their current behavior.
+- **Site B** is a separate navy/cyan portfolio foundation with its own 3D scene variant and content placeholder. It is opt-in through an exact hostname.
+
+### 1. Configure the Site B hostname
+
+Add these Vercel environment variables when the second domain is ready:
+
+```bash
+PORTFOLIO_B_DOMAIN=portfolio-b.example.com
+NEXT_PUBLIC_SITE_B_URL=https://portfolio-b.example.com
+```
+
+`PORTFOLIO_B_DOMAIN` controls routing and accepts comma-separated hostnames. `NEXT_PUBLIC_SITE_B_URL` controls canonical URLs and metadata.
+
+### 2. Add the domain to the existing Vercel project
+
+Add the second domain to the existing `animated-portfolio` Vercel project and configure its DNS as instructed by Vercel. Do not remove or replace the existing production domain.
+
+### 3. Preview Site B before adding a domain
+
+The branch includes a no-index preview route:
+
+```text
+/site-b
+```
+
+This renders the Site B theme and 3D scene without requiring DNS or environment changes.
+
+### 4. Add the second portfolio content
+
+The second resume and cinematic specifications can be added under:
+
+```text
+src/components/portfolio-b/
+src/data/portfolio-b.ts
+```
+
+Site A content remains in `src/data/portfolio.ts` and `src/components/cinematic/`.
+
 ## Production
 
 Build and run the production app with:

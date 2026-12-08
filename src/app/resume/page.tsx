@@ -1,19 +1,64 @@
-import { ArrowLeft, Download } from "lucide-react";
+import { ArrowLeft, Download, FileText } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PrintButton } from "@/components/ui/print-button";
 import { education, experience, profile, projects, skillCategories } from "@/data/portfolio";
+import { getCurrentSite } from "@/lib/sites";
 
-export const metadata: Metadata = {
-  title: "Resume",
-  description: `Resume of ${profile.name} — ${profile.title} with ${profile.yearsOfExperience}+ years of experience.`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getCurrentSite();
+
+  if (site.id === "b") {
+    return {
+      title: "Resume",
+      description: "The second portfolio resume will be added here.",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  return {
+    title: "Resume",
+    description: `Resume of ${profile.name} — ${profile.title} with ${profile.yearsOfExperience}+ years of experience.`,
+  };
+}
 
 const headingClassName =
   "font-mono text-xs uppercase tracking-[0.2em] text-slate-500 print:text-slate-600";
 
-export default function ResumePage() {
+export default async function ResumePage() {
+  const site = await getCurrentSite();
+
+  if (site.id === "b") {
+    return (
+      <div className="relative min-h-screen overflow-hidden bg-[#050816] px-5 py-24 text-slate-100 sm:px-8">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(34,211,238,0.14),transparent_38%),radial-gradient(circle_at_80%_80%,rgba(124,58,237,0.16),transparent_42%)]" />
+        <div className="relative mx-auto flex min-h-[60vh] max-w-3xl flex-col items-center justify-center rounded-[2rem] border border-white/10 bg-slate-950/70 p-8 text-center shadow-[0_24px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:p-12">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-300/10 text-cyan-300">
+            <FileText className="h-6 w-6" />
+          </span>
+          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-200">
+            Portfolio B · Resume
+          </p>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Resume content coming soon
+          </h1>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            The second resume document has not been added yet. Once it is
+            provided, this route will render the independent Portfolio B resume.
+          </p>
+          <Link
+            href="/"
+            className="mt-8 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-5 py-2.5 text-sm font-medium text-cyan-100 transition-colors hover:bg-cyan-300/20"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to portfolio
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div id="top" className="pb-24 pt-28 sm:pt-36">
       <div className="container-page">

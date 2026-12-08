@@ -1,13 +1,16 @@
 import type { MetadataRoute } from "next";
 
-import { siteConfig } from "@/data/portfolio";
+import { getCurrentSite } from "@/lib/sites";
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const site = await getCurrentSite();
+
   return {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: site.id === "b" ? ["/site-b"] : undefined,
     },
-    sitemap: `${siteConfig.url}/sitemap.xml`,
+    sitemap: `${site.url}/sitemap.xml`,
   };
 }
