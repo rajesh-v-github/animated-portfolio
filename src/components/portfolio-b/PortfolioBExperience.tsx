@@ -268,6 +268,7 @@ export default function PortfolioBExperience({
                     alt={`${profile.name} — ${profile.title}`}
                     fill
                     priority
+                    unoptimized
                     sizes="(max-width: 1024px) 90vw, 420px"
                     className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.025]"
                   />
