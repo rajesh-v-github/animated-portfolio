@@ -40,39 +40,14 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${profile?.name ?? site.name}`,
     },
     description: site.description,
-    keywords:
-      site.id === "a"
-        ? [
-            profile?.name ?? site.name,
-            "Quality Assurance",
-            "QA Tech Lead",
-            "Senior QA Analyst",
-            "Manual Testing",
-            "Insurance Domain",
-            "Production Validation",
-            "Business Rule Validation",
-            "Hyderabad",
-          ]
-        : [
-            profile?.name ?? site.name,
-            "Technology Lead",
-            "Java",
-            "React",
-            "Next.js",
-            "AWS",
-            "Cloud Architecture",
-            "Enterprise Software",
-            "Hyderabad",
-          ],
+    keywords: site.keywords,
     authors: profile ? [{ name: profile.name, url: site.url }] : undefined,
     creator: profile?.name ?? site.name,
     openGraph: {
       type: "website",
       locale: "en_US",
       url: site.url,
-      siteName: `${profile?.name ?? site.name} — ${
-        site.id === "a" ? "QA Portfolio" : "Technology Portfolio"
-      }`,
+      siteName: `${profile?.name ?? site.name} — ${site.openGraphSiteName}`,
       title: site.title,
       description: site.description,
     },
@@ -121,27 +96,7 @@ export default async function RootLayout({
           addressLocality: "Hyderabad",
           addressCountry: "IN",
         },
-        knowsAbout:
-          site.id === "a"
-            ? [
-                "Manual Testing",
-                "Functional Testing",
-                "Regression Testing",
-                "Business Rule Validation",
-                "Production Validation",
-                "Insurance Domain",
-                "Customer Communications",
-              ]
-            : [
-                "Java",
-                "J2EE",
-                "React",
-                "Next.js",
-                "AWS",
-                "Cloud Architecture",
-                "Enterprise Commerce",
-                "Technical Leadership",
-              ],
+        knowsAbout: site.knowsAbout,
       }
     : {
         "@context": "https://schema.org",

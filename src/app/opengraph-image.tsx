@@ -9,8 +9,8 @@ export const contentType = "image/png";
 export default async function OpenGraphImage() {
   const site = await getCurrentSite();
   const profile = site.profile;
-  const isSiteB = site.id === "b";
-  const initials = profile?.initials ?? "PB";
+  const theme = site.openGraphTheme;
+  const initials = profile?.initials ?? site.id.toUpperCase();
   const role = profile?.title ?? "Cinematic Portfolio";
   const detail =
     profile?.yearsOfExperience !== undefined
@@ -27,9 +27,7 @@ export default async function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: isSiteB
-            ? "linear-gradient(135deg, #050816 0%, #111C3A 55%, #050816 100%)"
-            : "linear-gradient(135deg, #0B1120 0%, #0F172A 55%, #0B1120 100%)",
+          background: theme.background,
           color: "#F8FAFC",
           fontFamily: "sans-serif",
         }}
@@ -41,9 +39,7 @@ export default async function OpenGraphImage() {
               width: "72px",
               height: "72px",
               borderRadius: "20px",
-              background: isSiteB
-                ? "linear-gradient(135deg, #22D3EE, #818CF8)"
-                : "linear-gradient(135deg, #38BDF8, #06B6D4)",
+              background: theme.accent,
               alignItems: "center",
               justifyContent: "center",
               fontSize: "30px",
@@ -58,10 +54,10 @@ export default async function OpenGraphImage() {
               fontSize: "24px",
               letterSpacing: "0.22em",
               textTransform: "uppercase",
-              color: isSiteB ? "#67E8F9" : "#38BDF8",
+              color: theme.labelColor,
             }}
           >
-            {isSiteB ? "Portfolio B" : "Quality Assurance Portfolio"}
+            {theme.label}
           </div>
         </div>
 
@@ -83,9 +79,9 @@ export default async function OpenGraphImage() {
         >
           <span>{detail}</span>
           <span>·</span>
-          <span>{isSiteB ? "New Visual Direction" : "Insurance"}</span>
+          <span>{theme.highlights[0]}</span>
           <span>·</span>
-          <span>{isSiteB ? "Content Setup" : "Production Validation"}</span>
+          <span>{theme.highlights[1]}</span>
           {profile ? (
             <>
               <span>·</span>

@@ -96,7 +96,8 @@ src/
 │   ├── portfolio.ts             # Site A content and site configuration
 │   └── portfolio-b.ts           # Site B content and theme configuration
 └── lib/
-    └── sites.ts                 # Hostname resolution and site metadata helper
+    ├── site-registry.ts         # Central hostname-to-site registry (A–D)
+    └── sites.ts                 # Hostname resolution and current-site helper
 
 scripts/
 ├── generate-resume.ts           # Site A resume PDF generator
@@ -105,27 +106,49 @@ scripts/
 
 ## Multi-domain setup
 
-The same Next.js project can serve two independent portfolio experiences from one Vercel project:
+The same Next.js project can serve multiple independent portfolio experiences from one Vercel project. Hostname routing is centralized in `src/lib/site-registry.ts`.
 
 - **Site A** is the existing Naveen Kondayagunta portfolio. Every unknown or existing hostname continues to resolve to Site A, so current production aliases keep their current behavior.
-- **Site B** is Rajesh Vuppula’s independent technology portfolio with its own resume, photo, content, navy/cyan theme, and neural-network 3D scene. It is opt-in through an exact hostname.
+- **Site B** is Rajesh Vuppula’s independent technology portfolio with its own resume, photo, content, navy/cyan theme, and neural-network 3D scene.
+- **Site C** and **Site D** are reserved as disabled, empty registry entries. They do not resolve to content until explicitly configured.
 
-### 1. Configure the Site B hostname
+### 1. Configure a site hostname
 
-Add these Vercel environment variables when the second domain is ready:
+Each enabled site supports a domain environment variable and a canonical URL environment variable:
 
 ```bash
-PORTFOLIO_B_DOMAIN=portfolio-b.example.com
-NEXT_PUBLIC_SITE_B_URL=https://portfolio-b.example.com
+PORTFOLIO_B_DOMAIN=animated-portfolio.rajeshvuppula.dev
+NEXT_PUBLIC_SITE_B_URL=https://animated-portfolio.rajeshvuppula.dev
 ```
 
 `PORTFOLIO_B_DOMAIN` controls routing and accepts comma-separated hostnames. `NEXT_PUBLIC_SITE_B_URL` controls canonical URLs and metadata.
 
-### 2. Add the domain to the existing Vercel project
+Future sites follow the same convention:
 
-Add the second domain to the existing `animated-portfolio` Vercel project and configure its DNS as instructed by Vercel. Do not remove or replace the existing production domain.
+```bash
+PORTFOLIO_C_DOMAIN=animated-portfolio.site-c-name.dev
+NEXT_PUBLIC_SITE_C_URL=https://animated-portfolio.site-c-name.dev
 
-### 3. Preview Site B before adding a domain
+PORTFOLIO_D_DOMAIN=animated-portfolio.site-d-name.dev
+NEXT_PUBLIC_SITE_D_URL=https://animated-portfolio.site-d-name.dev
+```
+
+### 2. Enable a future site in the registry
+
+Open `src/lib/site-registry.ts` and replace the empty `c` or `d` entry with a configured site definition. Then register its UI components:
+
+```text
+src/components/site/SiteExperience.tsx
+src/components/site/SiteResume.tsx
+```
+
+Add the site’s content module under `src/data/` and its components under `src/components/`. No changes should be needed in the hostname resolver, home page, resume route, sitemap, robots handler, or metadata layout.
+
+### 3. Add the domain to the existing Vercel project
+
+Add the domain to the existing `animated-portfolio` Vercel project, link it to the appropriate Git branch, and configure its DNS as instructed by Vercel. Do not remove or replace the existing production domain.
+
+### 4. Preview Site B before adding a domain
 
 The branch includes a no-index preview route:
 
@@ -135,7 +158,7 @@ The branch includes a no-index preview route:
 
 This renders the Site B theme and 3D scene without requiring DNS or environment changes.
 
-### 4. Maintain Portfolio B content
+### 5. Maintain portfolio content
 
 Portfolio B content, resume data, theme tokens, and project information live in:
 

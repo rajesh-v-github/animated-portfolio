@@ -9,7 +9,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: site.id === "b" ? ["/site-b"] : undefined,
+      disallow: site.previewPaths.length > 0 ? site.previewPaths : undefined,
     },
     sitemap: `${site.url}/sitemap.xml`,
   };

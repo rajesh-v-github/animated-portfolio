@@ -1,29 +1,15 @@
 import { headers } from "next/headers";
 
-import { profile, siteConfig } from "@/data/portfolio";
-import { portfolioB } from "@/data/portfolio-b";
+import {
+  getConfiguredSiteDefinition,
+  siteRegistry,
+  type ConfiguredSiteDefinition,
+  type SiteDefinition,
+  type SiteId,
+} from "@/lib/site-registry";
 
-export type SiteId = "a" | "b";
-
-export interface SiteProfile {
-  name: string;
-  title: string;
-  initials: string;
-  emailHref: string;
-  phone: string;
-  yearsOfExperience: number;
-  location: string;
-}
-
-export interface SiteView {
-  id: SiteId;
-  name: string;
-  title: string;
-  description: string;
-  url: string;
-  themeColor: string;
-  profile: SiteProfile | null;
-}
+export type { SiteId } from "@/lib/site-registry";
+export type SiteView = ConfiguredSiteDefinition;
 
 function normalizeHost(value: string | null | undefined) {
   if (!value) return "";
@@ -37,12 +23,11 @@ function normalizeHost(value: string | null | undefined) {
     .replace(/\.$/, "");
 }
 
-function configuredSiteBDomains() {
+function configuredDomains(site: SiteDefinition) {
   const raw =
-    process.env.PORTFOLIO_B_DOMAIN ?? process.env.NEXT_PUBLIC_SITE_B_URL ?? "";
+    process.env[site.domainEnvVar] ?? process.env[site.urlEnvVar] ?? "";
 
-  return raw
-    .split(",")
+  return [...site.domains, ...raw.split(",")]
     .map((value) => {
       const normalized = normalizeHost(value);
       if (!normalized) return "";
@@ -59,26 +44,20 @@ function configuredSiteBDomains() {
 }
 
 /**
- * Unknown hosts intentionally resolve to site A so every existing Vercel alias
- * keeps serving the current portfolio. Site B is opt-in through an exact
- * hostname configured with PORTFOLIO_B_DOMAIN.
+ * Unknown hosts intentionally resolve to Site A so every existing Vercel alias
+ * keeps serving the current portfolio. Additional sites are opt-in through
+ * their exact hostname in the central site registry.
  */
 export function resolveSiteId(host: string | null | undefined): SiteId {
   const normalized = normalizeHost(host);
   if (!normalized) return "a";
 
-  return configuredSiteBDomains().includes(normalized) ? "b" : "a";
-}
+  for (const site of Object.values(siteRegistry)) {
+    if (!site.enabled) continue;
+    if (configuredDomains(site).includes(normalized)) return site.id;
+  }
 
-function resolveSiteBUrl(host: string) {
-  const configured = process.env.NEXT_PUBLIC_SITE_B_URL?.trim();
-  if (configured) return configured.replace(/\/$/, "");
-
-  const normalized = normalizeHost(host);
-  if (!normalized) return "http://localhost:3000";
-
-  const protocol = process.env.NODE_ENV === "production" ? "https" : "http";
-  return `${protocol}://${normalized}`;
+  return "a";
 }
 
 export async function getCurrentSite(): Promise<SiteView> {
@@ -87,25 +66,5 @@ export async function getCurrentSite(): Promise<SiteView> {
   const host = forwardedHost ?? requestHeaders.get("host") ?? "";
   const id = resolveSiteId(host);
 
-  if (id === "a") {
-    return {
-      id: "a",
-      name: profile.name,
-      title: siteConfig.title,
-      description: siteConfig.description,
-      url: siteConfig.url.replace(/\/$/, ""),
-      themeColor: "#0B1120",
-      profile,
-    };
-  }
-
-  return {
-    id: "b",
-    name: portfolioB.profile.name,
-    title: portfolioB.siteConfig.title,
-    description: portfolioB.siteConfig.description,
-    url: resolveSiteBUrl(host),
-    themeColor: portfolioB.themeColor,
-    profile: portfolioB.profile,
-  };
+  return getConfiguredSiteDefinition(id);
 }
