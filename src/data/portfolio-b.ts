@@ -76,6 +76,34 @@ export const portfolioB = {
     },
   ],
 
+  deliveryWorkflow: [
+    {
+      title: "Requirement Analysis",
+      description: "Business needs mapped to system behavior",
+      icon: "Search",
+    },
+    {
+      title: "Architecture & Design",
+      description: "Java/J2EE patterns, services, and data flow",
+      icon: "Layers",
+    },
+    {
+      title: "Build & Integration",
+      description: "Spring, SOAP/REST, JMS, Node.js, and React",
+      icon: "Code2",
+    },
+    {
+      title: "Test & Deploy",
+      description: "JUnit, Maven, Jenkins, and UAT/production releases",
+      icon: "Rocket",
+    },
+    {
+      title: "Production Support",
+      description: "Unix/Linux monitoring, cron jobs, and release stability",
+      icon: "Activity",
+    },
+  ],
+
   about: {
     eyebrow: "About",
     title: "Engineering clarity for complex enterprise systems.",

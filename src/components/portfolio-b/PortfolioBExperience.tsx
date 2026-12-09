@@ -28,6 +28,7 @@ import {
   X,
 } from "lucide-react";
 
+import DeliveryValidationCard from "@/components/portfolio-b/DeliveryValidationCard";
 import { portfolioB } from "@/data/portfolio-b";
 
 const NeuralNetworkCanvas = dynamic(
@@ -162,7 +163,7 @@ export default function PortfolioBExperience({
           id="hero"
           className="mx-auto flex min-h-screen max-w-7xl items-center px-5 pb-16 pt-28 sm:px-8 sm:pt-32"
         >
-          <div className="grid w-full items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+          <div className="grid w-full items-center gap-10 lg:grid-cols-2 xl:grid-cols-[1.05fr_0.78fr_0.9fr] xl:gap-8">
             <motion.div
               initial="hidden"
               animate="visible"
@@ -278,6 +279,10 @@ export default function PortfolioBExperience({
                 <p className="mt-1 text-lg font-semibold text-cyan-200">15+ years</p>
               </div>
             </motion.div>
+
+            <div className="mx-auto w-full max-w-md lg:col-span-2 xl:col-span-1 xl:max-w-none">
+              <DeliveryValidationCard />
+            </div>
           </div>
         </section>
 
