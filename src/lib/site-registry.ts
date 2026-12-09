@@ -150,10 +150,10 @@ const siteB: ConfiguredSiteDefinition = {
   previewPaths: ["/site-b"],
   openGraphTheme: {
     background:
-      "linear-gradient(135deg, #050816 0%, #111C3A 55%, #050816 100%)",
-    accent: "linear-gradient(135deg, #22D3EE, #818CF8)",
+      "linear-gradient(135deg, #070316 0%, #24124A 55%, #0D0824 100%)",
+    accent: "linear-gradient(135deg, #A855F7, #22D3EE)",
     label: "Technology Portfolio",
-    labelColor: "#67E8F9",
+    labelColor: "#C4B5FD",
     highlights: ["New Visual Direction", "Content Setup"],
   },
 };

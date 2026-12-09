@@ -46,13 +46,13 @@ export default function DeliveryValidationCard() {
       initial={{ opacity: 0, y: 26 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 0.22 }}
-      className="b-glass relative flex min-h-[420px] w-full flex-col rounded-[2rem] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.32)] sm:p-6"
+      className="b-glass b-gloss b-gloss-violet relative flex h-full min-h-[420px] w-full flex-col rounded-[2rem] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.32)] sm:p-6"
       aria-label="Release validation workflow"
     >
       <motion.div
         animate={prefersReducedMotion ? undefined : { y: [0, -5, 0] }}
         transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -right-3 -top-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-300/25 bg-[#06101F]/95 px-3 py-1.5 text-[11px] font-medium text-cyan-100 shadow-xl backdrop-blur-xl"
+        className="b-ready-badge absolute -right-3 -top-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold text-cyan-100 shadow-xl backdrop-blur-xl"
       >
         <ShieldCheck className="h-3.5 w-3.5 text-cyan-300" />
         Production-ready mindset
@@ -67,10 +67,8 @@ export default function DeliveryValidationCard() {
         </div>
         <span
           className={cn(
-            "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium",
-            complete
-              ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300"
-              : "border-cyan-400/30 bg-cyan-400/10 text-cyan-200",
+            "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold",
+            complete ? "b-status-complete" : "b-status-gloss",
           )}
         >
           <span
@@ -86,11 +84,11 @@ export default function DeliveryValidationCard() {
       <div className="relative mt-5 flex-1 space-y-2.5">
         <div
           aria-hidden="true"
-          className="absolute bottom-4 left-[17px] top-4 w-px bg-white/10"
+          className="absolute bottom-4 left-[24px] top-4 w-px bg-emerald-200/15"
         />
         <motion.div
           aria-hidden="true"
-          className="absolute left-[17px] top-4 w-px origin-top bg-gradient-to-b from-cyan-300 via-sky-400 to-indigo-400"
+          className="absolute left-[24px] top-4 w-px origin-top bg-gradient-to-b from-emerald-200 via-emerald-300 to-emerald-500 shadow-[0_0_14px_rgba(134,239,172,0.72)]"
           animate={{ height: `calc(${progress}% - 8px)` }}
           transition={{ duration: 0.6, ease: "easeInOut" }}
         />
@@ -106,7 +104,7 @@ export default function DeliveryValidationCard() {
               type="button"
               onClick={() => setActiveStep(index)}
               className={cn(
-                "group relative flex w-full items-start gap-3 rounded-xl px-1.5 py-1.5 text-left transition-all duration-300",
+                "b-gloss b-gloss-violet group relative flex w-full items-start gap-3 rounded-xl px-1.5 py-1.5 text-left transition-all duration-300",
                 active ? "bg-white/[0.045]" : "opacity-60 hover:opacity-90",
               )}
               aria-label={`Show ${step.title} stage`}
@@ -115,10 +113,10 @@ export default function DeliveryValidationCard() {
                 className={cn(
                   "relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300",
                   active
-                    ? "border-cyan-300/60 bg-cyan-300/15 text-cyan-100 shadow-[0_0_18px_rgba(0,212,255,0.22)]"
+                    ? "border-emerald-300/60 bg-emerald-300/15 text-emerald-100 shadow-[0_0_18px_rgba(52,211,153,0.28)]"
                     : done
                       ? "border-sky-400/30 bg-sky-400/10 text-sky-200"
-                      : "border-white/10 bg-[#07101F] text-slate-400",
+                      : "border-white/10 bg-[#0D0824] text-slate-400",
                 )}
               >
                 <AnimatePresence mode="wait" initial={false}>
@@ -145,7 +143,19 @@ export default function DeliveryValidationCard() {
                   )}
                 </AnimatePresence>
                 {active ? (
-                  <span className="absolute inset-0 animate-ping rounded-full border border-cyan-300/30" />
+                  <>
+                    <span className="absolute inset-0 animate-ping rounded-full border border-emerald-300/30" />
+                    <motion.span
+                      aria-hidden="true"
+                      className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-emerald-300 shadow-[0_0_12px_#86efac]"
+                      animate={
+                        prefersReducedMotion
+                          ? undefined
+                          : { y: [0, 7, 0], opacity: [1, 0.45, 1] }
+                      }
+                      transition={{ duration: 1.45, repeat: Infinity, ease: "easeInOut" }}
+                    />
+                  </>
                 ) : null}
               </span>
 

@@ -7,11 +7,11 @@
 
 export const portfolioB = {
   id: "b" as const,
-  themeColor: "#020617",
+  themeColor: "#070316",
 
   siteConfig: {
     url: process.env.NEXT_PUBLIC_SITE_B_URL ?? "",
-    title: "Rajesh Vuppula | Tech Lead — Java, React & Cloud",
+    title: "Rajesh Vuppula - Tech Lead & Developer",
     description:
       "Portfolio of Rajesh Vuppula, a Technology Lead with 15+ years of experience across enterprise Java platforms, React and Next.js, AWS cloud architecture, commerce systems, and engineering leadership.",
   },
