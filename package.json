@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "resume:generate": "tsx scripts/generate-resume.ts"
+    "resume:generate": "tsx scripts/generate-resume.ts",
+    "resume:generate:b": "tsx scripts/generate-resume-b.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

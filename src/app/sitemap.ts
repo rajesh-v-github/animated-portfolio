@@ -1,22 +1,26 @@
 import type { MetadataRoute } from "next";
 
-import { siteConfig } from "@/data/portfolio";
+import { getCurrentSite } from "@/lib/sites";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const site = await getCurrentSite();
   const lastModified = new Date();
 
-  return [
+  const entries: MetadataRoute.Sitemap = [
     {
-      url: siteConfig.url,
+      url: site.url,
       lastModified,
       changeFrequency: "monthly",
       priority: 1,
     },
-    {
-      url: `${siteConfig.url}/resume`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
   ];
+
+  entries.push({
+    url: `${site.url}/resume`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  });
+
+  return entries;
 }

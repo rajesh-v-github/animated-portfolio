@@ -1,12 +1,22 @@
 import { ImageResponse } from "next/og";
 
-import { profile } from "@/data/portfolio";
+import { getCurrentSite } from "@/lib/sites";
 
-export const alt = `${profile.name} — ${profile.title}`;
+export const alt = "Portfolio — Open Graph preview";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const site = await getCurrentSite();
+  const profile = site.profile;
+  const theme = site.openGraphTheme;
+  const initials = profile?.initials ?? site.id.toUpperCase();
+  const role = profile?.title ?? "Cinematic Portfolio";
+  const detail =
+    profile?.yearsOfExperience !== undefined
+      ? `${profile.yearsOfExperience}+ Years`
+      : "Independent Experience";
+
   return new ImageResponse(
     (
       <div
@@ -17,7 +27,7 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "linear-gradient(135deg, #0B1120 0%, #0F172A 55%, #0B1120 100%)",
+          background: theme.background,
           color: "#F8FAFC",
           fontFamily: "sans-serif",
         }}
@@ -29,7 +39,7 @@ export default function OpenGraphImage() {
               width: "72px",
               height: "72px",
               borderRadius: "20px",
-              background: "linear-gradient(135deg, #38BDF8, #06B6D4)",
+              background: theme.accent,
               alignItems: "center",
               justifyContent: "center",
               fontSize: "30px",
@@ -37,25 +47,25 @@ export default function OpenGraphImage() {
               color: "#04121F",
             }}
           >
-            {profile.initials}
+            {initials}
           </div>
           <div
             style={{
               fontSize: "24px",
               letterSpacing: "0.22em",
               textTransform: "uppercase",
-              color: "#38BDF8",
+              color: theme.labelColor,
             }}
           >
-            Quality Assurance Portfolio
+            {theme.label}
           </div>
         </div>
 
         <div style={{ marginTop: "44px", fontSize: "84px", fontWeight: 700, lineHeight: 1.05 }}>
-          {profile.name}
+          {site.name}
         </div>
         <div style={{ marginTop: "18px", fontSize: "40px", color: "#CBD5E1" }}>
-          {profile.title}
+          {role}
         </div>
 
         <div
@@ -67,13 +77,17 @@ export default function OpenGraphImage() {
             color: "#94A3B8",
           }}
         >
-          <span>{profile.yearsOfExperience}+ Years</span>
+          <span>{detail}</span>
           <span>·</span>
-          <span>Insurance</span>
+          <span>{theme.highlights[0]}</span>
           <span>·</span>
-          <span>Production Validation</span>
-          <span>·</span>
-          <span>{profile.location}</span>
+          <span>{theme.highlights[1]}</span>
+          {profile ? (
+            <>
+              <span>·</span>
+              <span>{profile.location}</span>
+            </>
+          ) : null}
         </div>
       </div>
     ),

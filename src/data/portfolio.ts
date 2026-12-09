@@ -76,7 +76,9 @@ export type IconName =
 
 export const siteConfig = {
   /** Public URL of the deployed site. Override with NEXT_PUBLIC_SITE_URL. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://animated-portfolio.vercel.app",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    "https://naveen-kondayagunta-animated-portfolio.vercel.app",
   title: "Naveen Kondayagunta | Tech Lead – Quality Assurance",
   description:
     "Portfolio of Naveen Kondayagunta — Tech Lead in Quality Assurance with 10+ years of experience in manual, functional, regression and production validation across insurance and customer communication platforms.",

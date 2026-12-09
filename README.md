@@ -64,36 +64,117 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm start` | Serve the production build |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Run TypeScript without emitting files |
-| `npm run resume:generate` | Generate the resume PDF from portfolio data |
+| `npm run resume:generate` | Generate the Site A resume PDF from portfolio data |
+| `npm run resume:generate:b` | Generate the Site B resume PDF from Portfolio B data |
 
-Set `NEXT_PUBLIC_SITE_URL` to the canonical deployed URL when deploying. It is used by site metadata, the sitemap, and robots configuration. If it is not set, the site configuration falls back to `https://animated-portfolio.vercel.app`.
+Set `NEXT_PUBLIC_SITE_URL` to the canonical Site A URL when deploying. It is used by Site A metadata, the sitemap, and robots configuration. If it is not set, Site A falls back to `https://naveen-kondayagunta-animated-portfolio.vercel.app`.
 
 ## Content and project layout
 
-Most portfolio profile, skills, experience, projects, and education content is defined in `src/data/portfolio.ts`. The active homepage is composed in `src/app/page.tsx`, with its portfolio sections and interactions in `src/components/cinematic/CinematicOverlay.tsx`.
+Site A content is defined in `src/data/portfolio.ts` and rendered through `src/components/cinematic/CinematicOverlay.tsx`. Site B content is defined independently in `src/data/portfolio-b.ts` and rendered through `src/components/portfolio-b/PortfolioBExperience.tsx`. The root page selects the experience from the request hostname.
 
 ```text
 src/
 ├── app/
-│   ├── page.tsx                 # Home page and dynamically loaded 3D canvas
+│   ├── page.tsx                 # Hostname-aware Site A / Site B entry point
 │   ├── layout.tsx               # Root layout, fonts, metadata, JSON-LD
-│   ├── globals.css              # Global theme and visual effects
-│   ├── resume/page.tsx          # Print-friendly resume
+│   ├── globals.css              # Shared and per-site visual themes
+│   ├── resume/page.tsx          # Hostname-aware print-friendly resume
+│   ├── site-b/page.tsx          # No-index Site B preview route
 │   ├── sitemap.ts
 │   └── robots.ts
 ├── components/
-│   ├── cinematic/               # Active home-page content and interactions
-│   ├── three/                   # Three.js / React Three Fiber background
+│   ├── cinematic/               # Site A home-page content and interactions
+│   ├── portfolio/               # Site A experience wrapper
+│   ├── portfolio-b/             # Site B experience, resume, and content UI
+│   ├── three/                   # Site A scene and Site B neural network scene
 │   ├── layout/                  # Shared layout components
 │   ├── motion/                  # Motion configuration and variants
 │   ├── sections/                # Reusable portfolio section components
 │   └── ui/                      # Shared UI components
-└── data/
-    └── portfolio.ts             # Portfolio content and site configuration
+├── data/
+│   ├── portfolio.ts             # Site A content and site configuration
+│   └── portfolio-b.ts           # Site B content and theme configuration
+└── lib/
+    ├── site-registry.ts         # Central hostname-to-site registry (A–D)
+    └── sites.ts                 # Hostname resolution and current-site helper
 
 scripts/
-└── generate-resume.ts           # Resume PDF generator
+├── generate-resume.ts           # Site A resume PDF generator
+└── generate-resume-b.ts         # Site B resume PDF generator
 ```
+
+## Multi-domain setup
+
+The same Next.js project can serve multiple independent portfolio experiences from one Vercel project. Hostname routing is centralized in `src/lib/site-registry.ts`.
+
+- **Site A** is the existing Naveen Kondayagunta portfolio. Every unknown or existing hostname continues to resolve to Site A, so current production aliases keep their current behavior.
+- **Site B** is Rajesh Vuppula’s independent technology portfolio with its own resume, photo, content, navy/cyan theme, and neural-network 3D scene.
+- **Site C** and **Site D** are reserved as disabled, empty registry entries. They do not resolve to content until explicitly configured.
+
+### 1. Configure a site hostname
+
+Each enabled site supports a domain environment variable and a canonical URL environment variable:
+
+```bash
+PORTFOLIO_B_DOMAIN=animated-portfolio.rajeshvuppula.dev
+NEXT_PUBLIC_SITE_B_URL=https://animated-portfolio.rajeshvuppula.dev
+```
+
+`PORTFOLIO_B_DOMAIN` controls routing and accepts comma-separated hostnames. `NEXT_PUBLIC_SITE_B_URL` controls canonical URLs and metadata.
+
+Future sites follow the same convention:
+
+```bash
+PORTFOLIO_C_DOMAIN=animated-portfolio.site-c-name.dev
+NEXT_PUBLIC_SITE_C_URL=https://animated-portfolio.site-c-name.dev
+
+PORTFOLIO_D_DOMAIN=animated-portfolio.site-d-name.dev
+NEXT_PUBLIC_SITE_D_URL=https://animated-portfolio.site-d-name.dev
+```
+
+### 2. Enable a future site in the registry
+
+Open `src/lib/site-registry.ts` and replace the empty `c` or `d` entry with a configured site definition. Then register its UI components:
+
+```text
+src/components/site/SiteExperience.tsx
+src/components/site/SiteResume.tsx
+```
+
+Add the site’s content module under `src/data/` and its components under `src/components/`. No changes should be needed in the hostname resolver, home page, resume route, sitemap, robots handler, or metadata layout.
+
+### 3. Add the domain to the existing Vercel project
+
+Add the domain to the existing `animated-portfolio` Vercel project, link it to the appropriate Git branch, and configure its DNS as instructed by Vercel. Do not remove or replace the existing production domain.
+
+### 4. Preview Site B before adding a domain
+
+The branch includes a no-index preview route:
+
+```text
+/site-b
+```
+
+This renders the Site B theme and 3D scene without requiring DNS or environment changes.
+
+### 5. Maintain portfolio content
+
+Portfolio B content, resume data, theme tokens, and project information live in:
+
+```text
+src/data/portfolio-b.ts
+src/components/portfolio-b/
+src/components/three/NeuralNetworkCanvas.tsx
+```
+
+Regenerate the Portfolio B PDF after changing its data:
+
+```bash
+npm run resume:generate:b
+```
+
+Site A content remains in `src/data/portfolio.ts` and `src/components/cinematic/`.
 
 ## Production
 
