@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Line, Sparkles } from "@react-three/drei";
+import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 
 type DepthLayer = "background" | "midground" | "foreground";
@@ -24,10 +25,11 @@ interface NetworkConnection {
 }
 
 const palette = {
-  cyan: "#00D4FF",
+  cyan: "#22D3EE",
   sky: "#38BDF8",
   indigo: "#6366F1",
-  violet: "#8B5CF6",
+  violet: "#A855F7",
+  fuchsia: "#D946EF",
 };
 
 const layerSettings: Record<
@@ -35,22 +37,22 @@ const layerSettings: Record<
   { count: number; z: [number, number]; size: [number, number]; opacity: number }
 > = {
   background: {
-    count: 38,
-    z: [-13, -7],
-    size: [0.025, 0.055],
-    opacity: 0.28,
+    count: 58,
+    z: [-15, -7],
+    size: [0.03, 0.065],
+    opacity: 0.34,
   },
   midground: {
-    count: 30,
-    z: [-6, 1],
-    size: [0.04, 0.075],
-    opacity: 0.55,
+    count: 44,
+    z: [-7, 1],
+    size: [0.045, 0.09],
+    opacity: 0.62,
   },
   foreground: {
-    count: 18,
+    count: 28,
     z: [1, 5],
-    size: [0.055, 0.095],
-    opacity: 0.9,
+    size: [0.065, 0.115],
+    opacity: 0.96,
   },
 };
 
@@ -60,18 +62,18 @@ function seededRandom(seed: number) {
 }
 
 function createNodes(): NetworkNode[] {
-  const colors = [palette.cyan, palette.sky, palette.indigo, palette.violet];
+  const colors = Object.values(palette);
   const layers: DepthLayer[] = ["background", "midground", "foreground"];
   const nodes: NetworkNode[] = [];
-  let seed = 17;
+  let seed = 29;
 
   layers.forEach((layer) => {
     const settings = layerSettings[layer];
     for (let i = 0; i < settings.count; i += 1) {
       seed += 1;
-      const x = (seededRandom(seed) - 0.5) * (layer === "foreground" ? 15 : 22);
+      const x = (seededRandom(seed) - 0.5) * (layer === "foreground" ? 17 : 24);
       seed += 1;
-      const y = (seededRandom(seed) - 0.5) * (layer === "foreground" ? 9 : 13);
+      const y = (seededRandom(seed) - 0.5) * (layer === "foreground" ? 10 : 14);
       seed += 1;
       const z =
         settings.z[0] + seededRandom(seed) * (settings.z[1] - settings.z[0]);
@@ -96,9 +98,9 @@ function createConnections(nodes: NetworkNode[]): NetworkConnection[] {
   const connections: NetworkConnection[] = [];
   const seen = new Set<string>();
   const maxByLayer: Record<DepthLayer, number> = {
-    background: 2.9,
-    midground: 3.4,
-    foreground: 3.8,
+    background: 3.35,
+    midground: 3.9,
+    foreground: 4.35,
   };
 
   nodes.forEach((node, nodeIndex) => {
@@ -115,7 +117,7 @@ function createConnections(nodes: NetworkNode[]): NetworkConnection[] {
         return distance < maxByLayer[node.layer];
       })
       .sort((a, b) => a.distance - b.distance)
-      .slice(0, node.layer === "foreground" ? 3 : 2);
+      .slice(0, node.layer === "foreground" ? 4 : 3);
 
     candidates.forEach(({ candidate, candidateIndex, distance }) => {
       const key = [nodeIndex, candidateIndex].sort((a, b) => a - b).join("-");
@@ -126,7 +128,7 @@ function createConnections(nodes: NetworkNode[]): NetworkConnection[] {
       connections.push({
         from: node,
         to: candidate,
-        opacity: 0.05 + proximity * layerSettings[node.layer].opacity * 0.42,
+        opacity: 0.08 + proximity * layerSettings[node.layer].opacity * 0.58,
         color: node.color,
         phase: node.phase + candidate.phase,
       });
@@ -136,40 +138,62 @@ function createConnections(nodes: NetworkNode[]): NetworkConnection[] {
   return connections;
 }
 
-function NetworkNodeMesh({ node }: { node: NetworkNode }) {
+function NetworkNodeMesh({
+  node,
+  speedFactor,
+}: {
+  node: NetworkNode;
+  speedFactor: number;
+}) {
   const groupRef = useRef<THREE.Group>(null);
+  const coreRef = useRef<THREE.Mesh>(null);
   const baseY = node.position[1];
   const layerOpacity = layerSettings[node.layer].opacity;
 
   useFrame(({ clock }) => {
-    if (!groupRef.current) return;
-    const time = clock.getElapsedTime();
+    if (!groupRef.current || !coreRef.current) return;
+    const time = clock.getElapsedTime() * speedFactor;
+    const amplitude = node.layer === "foreground" ? 0.2 : 0.3;
+
     groupRef.current.position.y =
-      baseY + Math.sin(time * 0.16 + node.phase) * (node.layer === "foreground" ? 0.12 : 0.2);
+      baseY + Math.sin(time * 0.62 + node.phase) * amplitude;
     groupRef.current.position.x =
-      node.position[0] + Math.cos(time * 0.11 + node.phase) * 0.06;
+      node.position[0] + Math.cos(time * 0.42 + node.phase) * 0.1;
+    groupRef.current.rotation.y = time * 0.18 + node.phase;
+    const pulse = 1 + Math.sin(time * 1.4 + node.phase) * 0.12;
+    coreRef.current.scale.setScalar(pulse);
   });
 
   return (
     <group ref={groupRef} position={node.position}>
-      <mesh>
-        <sphereGeometry args={[node.size, 14, 14]} />
+      <mesh ref={coreRef}>
+        <sphereGeometry args={[node.size, 16, 16]} />
         <meshStandardMaterial
           color={node.color}
           emissive={node.color}
-          emissiveIntensity={node.layer === "foreground" ? 2.2 : 1.3}
-          roughness={0.25}
-          metalness={0.15}
+          emissiveIntensity={node.layer === "foreground" ? 4.2 : 2.8}
+          roughness={0.18}
+          metalness={0.2}
           transparent
           opacity={layerOpacity}
         />
       </mesh>
-      <mesh scale={node.layer === "foreground" ? 3.4 : 2.6}>
+      <mesh scale={node.layer === "foreground" ? 5.2 : 4.1}>
         <sphereGeometry args={[node.size, 12, 12]} />
         <meshBasicMaterial
           color={node.color}
           transparent
-          opacity={node.layer === "foreground" ? 0.075 : 0.04}
+          opacity={node.layer === "foreground" ? 0.14 : 0.08}
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+        />
+      </mesh>
+      <mesh scale={node.layer === "foreground" ? 8.5 : 6.8}>
+        <sphereGeometry args={[node.size, 10, 10]} />
+        <meshBasicMaterial
+          color={node.color}
+          transparent
+          opacity={0.035}
           depthWrite={false}
           blending={THREE.AdditiveBlending}
         />
@@ -178,7 +202,13 @@ function NetworkNodeMesh({ node }: { node: NetworkNode }) {
   );
 }
 
-function NetworkConnectionLine({ connection }: { connection: NetworkConnection }) {
+function NetworkConnectionLine({
+  connection,
+  speedFactor,
+}: {
+  connection: NetworkConnection;
+  speedFactor: number;
+}) {
   const lineRef = useRef<React.ComponentRef<typeof Line>>(null);
   const points = useMemo(
     () => [connection.from.position, connection.to.position],
@@ -188,7 +218,8 @@ function NetworkConnectionLine({ connection }: { connection: NetworkConnection }
   useFrame(({ clock }) => {
     const material = lineRef.current?.material;
     if (!material || !("opacity" in material)) return;
-    const pulse = 0.78 + Math.sin(clock.getElapsedTime() * 0.32 + connection.phase) * 0.22;
+    const pulse =
+      0.82 + Math.sin(clock.getElapsedTime() * speedFactor * 1.55 + connection.phase) * 0.18;
     material.opacity = connection.opacity * pulse;
   });
 
@@ -197,7 +228,7 @@ function NetworkConnectionLine({ connection }: { connection: NetworkConnection }
       ref={lineRef}
       points={points}
       color={connection.color}
-      lineWidth={0.55}
+      lineWidth={0.8}
       transparent
       opacity={connection.opacity}
       depthWrite={false}
@@ -205,7 +236,13 @@ function NetworkConnectionLine({ connection }: { connection: NetworkConnection }
   );
 }
 
-function NetworkLayer({ layer }: { layer: DepthLayer }) {
+function NetworkLayer({
+  layer,
+  speedFactor,
+}: {
+  layer: DepthLayer;
+  speedFactor: number;
+}) {
   const groupRef = useRef<THREE.Group>(null);
   const nodes = useMemo(() => createNodes(), []);
   const connections = useMemo(() => createConnections(nodes), [nodes]);
@@ -220,13 +257,14 @@ function NetworkLayer({ layer }: { layer: DepthLayer }) {
 
   useFrame(({ clock, pointer }) => {
     if (!groupRef.current) return;
-    const time = clock.getElapsedTime();
-    const speed = layer === "foreground" ? 0.004 : layer === "midground" ? 0.007 : 0.01;
-    const depth = layer === "foreground" ? 0.08 : layer === "midground" ? 0.05 : 0.03;
+    const time = clock.getElapsedTime() * speedFactor;
+    const speed = layer === "foreground" ? 0.052 : layer === "midground" ? 0.038 : 0.026;
+    const depth = layer === "foreground" ? 0.16 : layer === "midground" ? 0.11 : 0.07;
 
     groupRef.current.rotation.y = time * speed + pointer.x * depth;
-    groupRef.current.rotation.x = Math.sin(time * 0.035) * 0.01 - pointer.y * depth * 0.45;
-    groupRef.current.position.y = Math.sin(time * 0.06 + layer.length) * 0.08;
+    groupRef.current.rotation.x =
+      Math.sin(time * 0.16) * 0.025 - pointer.y * depth * 0.55;
+    groupRef.current.position.y = Math.sin(time * 0.24 + layer.length) * 0.14;
   });
 
   return (
@@ -235,71 +273,165 @@ function NetworkLayer({ layer }: { layer: DepthLayer }) {
         <NetworkConnectionLine
           key={`${layer}-connection-${index}`}
           connection={connection}
+          speedFactor={speedFactor}
         />
       ))}
       {layerNodes.map((node, index) => (
-        <NetworkNodeMesh key={`${layer}-node-${index}`} node={node} />
+        <NetworkNodeMesh
+          key={`${layer}-node-${index}`}
+          node={node}
+          speedFactor={speedFactor}
+        />
       ))}
     </group>
   );
 }
 
-function CameraRig() {
-  const { camera } = useThree();
-  const target = useMemo(() => new THREE.Vector3(), []);
+function ReactiveLights({ speedFactor }: { speedFactor: number }) {
+  const cyanLight = useRef<THREE.PointLight>(null);
+  const violetLight = useRef<THREE.PointLight>(null);
+  const fuchsiaLight = useRef<THREE.PointLight>(null);
 
   useFrame(({ clock, pointer }) => {
-    const time = clock.getElapsedTime();
-    target.set(
-      Math.sin(time * 0.045) * 0.22 + pointer.x * 0.12,
-      Math.cos(time * 0.038) * 0.12 + pointer.y * 0.08,
-      8.5 + Math.sin(time * 0.03) * 0.18,
-    );
-    camera.position.lerp(target, 0.018);
-    camera.lookAt(0, 0, -2);
+    const time = clock.getElapsedTime() * speedFactor;
+
+    if (cyanLight.current) {
+      cyanLight.current.position.set(
+        pointer.x * 8 + Math.sin(time * 0.5) * 2.4,
+        pointer.y * 5 + Math.cos(time * 0.42) * 1.8,
+        3.5,
+      );
+      cyanLight.current.intensity = 34 + Math.sin(time * 1.2) * 9;
+    }
+
+    if (violetLight.current) {
+      violetLight.current.position.set(
+        -pointer.x * 7 + Math.cos(time * 0.38) * 2.2,
+        -pointer.y * 4 + Math.sin(time * 0.55) * 2,
+        1.5,
+      );
+      violetLight.current.intensity = 30 + Math.cos(time * 1.05) * 8;
+    }
+
+    if (fuchsiaLight.current) {
+      fuchsiaLight.current.position.set(
+        Math.sin(time * 0.31) * 6,
+        Math.cos(time * 0.27) * 4,
+        -2,
+      );
+      fuchsiaLight.current.intensity = 20 + Math.sin(time * 0.9) * 6;
+    }
+  });
+
+  return (
+    <>
+      <pointLight
+        ref={cyanLight}
+        position={[-6, 3, 3]}
+        intensity={34}
+        color="#22D3EE"
+        distance={24}
+        decay={1.4}
+      />
+      <pointLight
+        ref={violetLight}
+        position={[6, -2, 2]}
+        intensity={30}
+        color="#A855F7"
+        distance={24}
+        decay={1.4}
+      />
+      <pointLight
+        ref={fuchsiaLight}
+        position={[0, 3, -2]}
+        intensity={20}
+        color="#D946EF"
+        distance={22}
+        decay={1.5}
+      />
+    </>
+  );
+}
+
+function CameraRig({ speedFactor }: { speedFactor: number }) {
+  const { camera } = useThree();
+  const target = useRef(new THREE.Vector3(0, 0, 8.5));
+  const desiredPosition = useRef(new THREE.Vector3(0, 0, 8.5));
+  const lookAt = useRef(new THREE.Vector3(0, 0, -2));
+
+  useEffect(() => {
+    const updateScroll = () => {
+      const scrollRange = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      target.current.z = 8.5 - (window.scrollY / scrollRange) * 1.4;
+      lookAt.current.y = -(window.scrollY / scrollRange) * 0.8;
+    };
+
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("resize", updateScroll);
+    return () => {
+      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("resize", updateScroll);
+    };
+  }, []);
+
+  useFrame(({ clock, pointer }) => {
+    const time = clock.getElapsedTime() * speedFactor;
+    const desiredX = Math.sin(time * 0.24) * 0.34 + pointer.x * 0.72;
+    const desiredY = Math.cos(time * 0.2) * 0.2 + pointer.y * 0.48 + lookAt.current.y;
+    const desiredZ = target.current.z + Math.sin(time * 0.18) * 0.24;
+
+    desiredPosition.current.set(desiredX, desiredY, desiredZ);
+    camera.position.lerp(desiredPosition.current, 0.045);
+    camera.lookAt(lookAt.current);
   });
 
   return null;
 }
 
-function Scene() {
+function Scene({ speedFactor }: { speedFactor: number }) {
   return (
     <>
-      <fog attach="fog" args={["#020617", 9, 24]} />
-      <ambientLight intensity={0.55} color="#CBD5E1" />
-      <directionalLight position={[5, 8, 6]} intensity={1.1} color="#E0F2FE" />
-      <pointLight position={[-6, 2, 2]} intensity={18} color="#00D4FF" distance={18} />
-      <pointLight position={[6, -3, 0]} intensity={14} color="#8B5CF6" distance={18} />
+      <fog attach="fog" args={["#070316", 10, 27]} />
+      <ambientLight intensity={0.38} color="#DDD6FE" />
+      <directionalLight position={[5, 8, 6]} intensity={0.9} color="#E0F2FE" />
+      <ReactiveLights speedFactor={speedFactor} />
 
       <Sparkles
-        count={110}
-        scale={[24, 15, 20]}
-        size={1.1}
-        speed={0.08}
-        opacity={0.22}
-        color="#94A3B8"
+        count={180}
+        scale={[26, 16, 22]}
+        size={1.7}
+        speed={0.38 * speedFactor}
+        opacity={0.38}
+        color="#C4B5FD"
         noise={1}
       />
 
-      <NetworkLayer layer="background" />
-      <NetworkLayer layer="midground" />
-      <NetworkLayer layer="foreground" />
-      <CameraRig />
+      <NetworkLayer layer="background" speedFactor={speedFactor} />
+      <NetworkLayer layer="midground" speedFactor={speedFactor} />
+      <NetworkLayer layer="foreground" speedFactor={speedFactor} />
+      <CameraRig speedFactor={speedFactor} />
     </>
   );
 }
 
 export default function NeuralNetworkCanvas() {
+  const prefersReducedMotion = useReducedMotion();
+  const speedFactor = prefersReducedMotion ? 0.16 : 1;
+
   return (
     <div className="pointer-events-none fixed inset-0 z-0">
       <Canvas
-        dpr={[1, 1.5]}
-        camera={{ position: [0, 0, 8.5], fov: 46 }}
+        dpr={[1, 1.75]}
+        camera={{ position: [0, 0, 8.5], fov: 50 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
-        <Scene />
+        <Scene speedFactor={speedFactor} />
       </Canvas>
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,transparent_20%,rgba(2,6,23,0.42)_72%,rgba(2,6,23,0.88)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,transparent_18%,rgba(7,3,22,0.38)_70%,rgba(7,3,22,0.9)_100%)]" />
     </div>
   );
 }
