@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function SiteBPreviewPage() {
-  return <PortfolioBExperience preview />;
+  return <PortfolioBExperience />;
 }
