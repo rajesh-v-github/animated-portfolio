@@ -40,19 +40,30 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s | ${profile?.name ?? site.name}`,
     },
     description: site.description,
-    keywords: profile
-      ? [
-          profile.name,
-          "Quality Assurance",
-          "QA Tech Lead",
-          "Senior QA Analyst",
-          "Manual Testing",
-          "Insurance Domain",
-          "Production Validation",
-          "Business Rule Validation",
-          "Hyderabad",
-        ]
-      : ["Portfolio B", "Cinematic Portfolio", "Professional Profile"],
+    keywords:
+      site.id === "a"
+        ? [
+            profile?.name ?? site.name,
+            "Quality Assurance",
+            "QA Tech Lead",
+            "Senior QA Analyst",
+            "Manual Testing",
+            "Insurance Domain",
+            "Production Validation",
+            "Business Rule Validation",
+            "Hyderabad",
+          ]
+        : [
+            profile?.name ?? site.name,
+            "Technology Lead",
+            "Java",
+            "React",
+            "Next.js",
+            "AWS",
+            "Cloud Architecture",
+            "Enterprise Software",
+            "Hyderabad",
+          ],
     authors: profile ? [{ name: profile.name, url: site.url }] : undefined,
     creator: profile?.name ?? site.name,
     openGraph: {
@@ -60,7 +71,7 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "en_US",
       url: site.url,
       siteName: `${profile?.name ?? site.name} — ${
-        profile ? "QA Portfolio" : "Cinematic Portfolio"
+        site.id === "a" ? "QA Portfolio" : "Technology Portfolio"
       }`,
       title: site.title,
       description: site.description,
@@ -110,15 +121,27 @@ export default async function RootLayout({
           addressLocality: "Hyderabad",
           addressCountry: "IN",
         },
-        knowsAbout: [
-          "Manual Testing",
-          "Functional Testing",
-          "Regression Testing",
-          "Business Rule Validation",
-          "Production Validation",
-          "Insurance Domain",
-          "Customer Communications",
-        ],
+        knowsAbout:
+          site.id === "a"
+            ? [
+                "Manual Testing",
+                "Functional Testing",
+                "Regression Testing",
+                "Business Rule Validation",
+                "Production Validation",
+                "Insurance Domain",
+                "Customer Communications",
+              ]
+            : [
+                "Java",
+                "J2EE",
+                "React",
+                "Next.js",
+                "AWS",
+                "Cloud Architecture",
+                "Enterprise Commerce",
+                "Technical Leadership",
+              ],
       }
     : {
         "@context": "https://schema.org",

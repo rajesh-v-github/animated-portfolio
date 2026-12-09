@@ -5,6 +5,16 @@ import { portfolioB } from "@/data/portfolio-b";
 
 export type SiteId = "a" | "b";
 
+export interface SiteProfile {
+  name: string;
+  title: string;
+  initials: string;
+  emailHref: string;
+  phone: string;
+  yearsOfExperience: number;
+  location: string;
+}
+
 export interface SiteView {
   id: SiteId;
   name: string;
@@ -12,17 +22,8 @@ export interface SiteView {
   description: string;
   url: string;
   themeColor: string;
-  profile: typeof profile | null;
+  profile: SiteProfile | null;
 }
-
-const siteBPlaceholder = {
-  id: portfolioB.id,
-  name: portfolioB.name,
-  title: portfolioB.title,
-  description: portfolioB.description,
-  themeColor: portfolioB.themeColor,
-  profile: null,
-};
 
 function normalizeHost(value: string | null | undefined) {
   if (!value) return "";
@@ -99,7 +100,12 @@ export async function getCurrentSite(): Promise<SiteView> {
   }
 
   return {
-    ...siteBPlaceholder,
+    id: "b",
+    name: portfolioB.profile.name,
+    title: portfolioB.siteConfig.title,
+    description: portfolioB.siteConfig.description,
     url: resolveSiteBUrl(host),
+    themeColor: portfolioB.themeColor,
+    profile: portfolioB.profile,
   };
 }
