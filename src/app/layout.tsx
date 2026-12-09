@@ -107,7 +107,7 @@ export default async function RootLayout({
       };
 
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={`dark${site.id === "b" ? " site-b-root" : ""}`}>
       <body
         className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable} min-h-screen bg-background font-sans text-foreground`}
       >

@@ -78,11 +78,7 @@ function SectionHeading({
   );
 }
 
-export default function PortfolioBExperience({
-  preview = false,
-}: {
-  preview?: boolean;
-}) {
+export default function PortfolioBExperience() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { profile } = portfolioB;
 
@@ -129,11 +125,6 @@ export default function PortfolioBExperience({
             </nav>
 
             <div className="flex items-center gap-2">
-              {preview ? (
-                <span className="hidden rounded-full border border-white/10 bg-white/5 px-3 py-2 text-[10px] uppercase tracking-[0.16em] text-slate-300 sm:inline">
-                  Preview
-                </span>
-              ) : null}
               <a
                 href={profile.resumeUrl}
                 target="_blank"

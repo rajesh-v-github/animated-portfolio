@@ -48,10 +48,18 @@ export default function DeliveryValidationCard() {
       className="b-glass b-gloss b-gloss-violet relative flex h-full min-h-[420px] w-full flex-col rounded-[2rem] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.32)] sm:p-6"
       aria-label="Release validation workflow"
     >
-      <div className="b-ready-badge absolute -right-3 -top-3 z-20 inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold text-cyan-100 shadow-xl backdrop-blur-xl">
+      <motion.div
+        animate={prefersReducedMotion ? undefined : { y: [0, -5, 0] }}
+        transition={{
+          duration: 3.6,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="b-ready-badge absolute -right-3 -top-3 z-20 inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold text-cyan-100 shadow-xl backdrop-blur-xl"
+      >
         <ShieldCheck className="h-3.5 w-3.5 text-cyan-300" />
         Production-ready mindset
-      </div>
+      </motion.div>
 
       <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
         <div>
