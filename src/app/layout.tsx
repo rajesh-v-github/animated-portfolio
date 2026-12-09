@@ -41,6 +41,9 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: site.description,
     keywords: site.keywords,
+    icons: {
+      icon: site.id === "b" ? "/rajesh-icon.svg" : "/naveen-icon.svg",
+    },
     authors: profile ? [{ name: profile.name, url: site.url }] : undefined,
     creator: profile?.name ?? site.name,
     openGraph: {
