@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Activity,
-  Check,
   Code2,
   Layers,
   Rocket,
@@ -49,14 +48,10 @@ export default function DeliveryValidationCard() {
       className="b-glass b-gloss b-gloss-violet relative flex h-full min-h-[420px] w-full flex-col rounded-[2rem] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.32)] sm:p-6"
       aria-label="Release validation workflow"
     >
-      <motion.div
-        animate={prefersReducedMotion ? undefined : { y: [0, -5, 0] }}
-        transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-        className="b-ready-badge absolute -right-3 -top-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold text-cyan-100 shadow-xl backdrop-blur-xl"
-      >
+      <div className="b-ready-badge absolute -right-3 -top-3 z-20 inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold text-cyan-100 shadow-xl backdrop-blur-xl">
         <ShieldCheck className="h-3.5 w-3.5 text-cyan-300" />
         Production-ready mindset
-      </motion.div>
+      </div>
 
       <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
         <div>
@@ -81,100 +76,89 @@ export default function DeliveryValidationCard() {
         </span>
       </div>
 
-      <div className="relative mt-5 flex-1 space-y-2.5">
+      <div className="relative mt-5 flex-1">
         <div
           aria-hidden="true"
-          className="absolute bottom-4 left-[24px] top-4 w-px bg-emerald-200/15"
+          className="absolute bottom-7 left-[14px] top-7 w-px bg-emerald-200/15"
         />
         <motion.div
           aria-hidden="true"
-          className="absolute left-[24px] top-4 w-px origin-top bg-gradient-to-b from-emerald-200 via-emerald-300 to-emerald-500 shadow-[0_0_14px_rgba(134,239,172,0.72)]"
-          animate={{ height: `calc(${progress}% - 8px)` }}
-          transition={{ duration: 0.6, ease: "easeInOut" }}
+          className="absolute left-[14px] top-7 w-px origin-top bg-gradient-to-b from-emerald-200 via-emerald-300 to-emerald-500 shadow-[0_0_14px_rgba(134,239,172,0.72)]"
+          initial={false}
+          animate={{ height: activeStep * 56 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.6,
+            ease: "easeInOut",
+          }}
         />
 
-        {steps.map((step, index) => {
-          const Icon = iconMap[step.icon] ?? Code2;
-          const active = index === activeStep;
-          const done = index < activeStep;
+        <div className="space-y-0">
+          {steps.map((step, index) => {
+            const Icon = iconMap[step.icon] ?? Code2;
+            const active = index === activeStep;
+            const done = index < activeStep;
 
-          return (
-            <button
-              key={step.title}
-              type="button"
-              onClick={() => setActiveStep(index)}
-              className={cn(
-                "b-gloss b-gloss-violet group relative flex w-full items-start gap-3 rounded-xl px-1.5 py-1.5 text-left transition-all duration-300",
-                active ? "bg-white/[0.045]" : "opacity-60 hover:opacity-90",
-              )}
-              aria-label={`Show ${step.title} stage`}
-            >
-              <span
+            return (
+              <button
+                key={step.title}
+                type="button"
+                onClick={() => setActiveStep(index)}
                 className={cn(
-                  "relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300",
-                  active
-                    ? "border-emerald-300/60 bg-emerald-300/15 text-emerald-100 shadow-[0_0_18px_rgba(52,211,153,0.28)]"
-                    : done
-                      ? "border-sky-400/30 bg-sky-400/10 text-sky-200"
-                      : "border-white/10 bg-[#0D0824] text-slate-400",
+                  "b-gloss b-gloss-violet group relative grid h-14 w-full grid-cols-[16px_36px_minmax(0,1fr)] items-center gap-3 rounded-xl px-1.5 text-left transition-all duration-300",
+                  active ? "bg-white/[0.045]" : "opacity-60 hover:opacity-90",
                 )}
+                aria-label={`Show ${step.title} stage`}
+                aria-current={active ? "step" : undefined}
               >
-                <AnimatePresence mode="wait" initial={false}>
-                  {done ? (
-                    <motion.span
-                      key="done"
-                      initial={{ scale: 0.5, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0.5, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <Check className="h-4 w-4" />
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="pending"
-                      initial={{ scale: 0.7, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0.7, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-                {active ? (
-                  <>
-                    <span className="absolute inset-0 animate-ping rounded-full border border-emerald-300/30" />
-                    <motion.span
+                <span className="relative z-10 flex h-4 w-4 items-center justify-center justify-self-center">
+                  <span
+                    className={cn(
+                      "h-1.5 w-1.5 rounded-full transition-all duration-300",
+                      active
+                        ? "bg-emerald-300 shadow-[0_0_12px_#86efac]"
+                        : done
+                          ? "bg-emerald-300/70 shadow-[0_0_7px_rgba(134,239,172,0.55)]"
+                          : "bg-slate-600 ring-1 ring-slate-400/20",
+                    )}
+                  />
+                  {active ? (
+                    <span
                       aria-hidden="true"
-                      className="absolute -bottom-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-emerald-300 shadow-[0_0_12px_#86efac]"
-                      animate={
-                        prefersReducedMotion
-                          ? undefined
-                          : { y: [0, 7, 0], opacity: [1, 0.45, 1] }
-                      }
-                      transition={{ duration: 1.45, repeat: Infinity, ease: "easeInOut" }}
+                      className="absolute h-3.5 w-3.5 animate-ping rounded-full border border-emerald-300/35"
                     />
-                  </>
-                ) : null}
-              </span>
+                  ) : null}
+                </span>
 
-              <span className="min-w-0 pt-0.5">
                 <span
                   className={cn(
-                    "block text-xs font-semibold transition-colors",
-                    active ? "text-white" : done ? "text-slate-200" : "text-slate-300",
+                    "relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300",
+                    active
+                      ? "border-emerald-300/60 bg-emerald-300/15 text-emerald-100 shadow-[0_0_18px_rgba(52,211,153,0.28)]"
+                      : done
+                        ? "border-sky-400/30 bg-sky-400/10 text-sky-200"
+                        : "border-white/10 bg-[#0D0824] text-slate-400",
                   )}
                 >
-                  {step.title}
+                  <Icon className="h-4 w-4" />
                 </span>
-                <span className="mt-0.5 block text-[11px] leading-snug text-slate-400">
-                  {step.description}
+
+                <span className="min-w-0">
+                  <span
+                    className={cn(
+                      "block text-xs font-semibold transition-colors",
+                      active ? "text-white" : done ? "text-slate-200" : "text-slate-300",
+                    )}
+                  >
+                    {step.title}
+                  </span>
+                  <span className="mt-0.5 block text-[11px] leading-snug text-slate-400">
+                    {step.description}
+                  </span>
                 </span>
-              </span>
-            </button>
-          );
-        })}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="mt-5 border-t border-white/10 pt-4">

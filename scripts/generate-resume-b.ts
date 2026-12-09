@@ -55,7 +55,7 @@ const doc = new PDFDocument({
     Author: portfolioB.profile.name,
     Subject: portfolioB.profile.roleLine,
     Keywords:
-      "Java, J2EE, React, Next.js, AWS, Technology Lead, Enterprise Software, Cloud Architecture",
+      "Java, J2EE, React, Next.js, AWS, Python, Technology Lead, Enterprise Software, Cloud Architecture",
   },
 });
 
@@ -316,6 +316,72 @@ function projectItem(project: (typeof portfolioB.projects)[number], index: numbe
   doc.y += 3;
 }
 
+function certificationItem(
+  certification: (typeof portfolioB.certifications)[number],
+  index: number,
+) {
+  const innerWidth = CONTENT_WIDTH - 28;
+  const nameHeight = doc.font("SemiBold").fontSize(8.7).heightOfString(certification.name, {
+    width: innerWidth,
+    lineGap: 0.8,
+  });
+  const details = [
+    `${certification.durationHours} hours`,
+    `Completed ${certification.completed}`,
+    `Certificate no. ${certification.credentialId}`,
+  ].join("   •   ");
+  const detailsHeight = doc.font("Regular").fontSize(7.7).heightOfString(details, {
+    width: innerWidth,
+    lineGap: 0.8,
+  });
+  const boxHeight = nameHeight + detailsHeight + 31;
+  ensureSpace(boxHeight + 6);
+  if (index > 0) doc.moveDown(0.2);
+  const y = doc.y;
+
+  doc
+    .roundedRect(MARGIN_X, y, CONTENT_WIDTH, boxHeight, 8)
+    .fill(COLORS.soft);
+  doc
+    .roundedRect(MARGIN_X, y, 4, boxHeight, 2)
+    .fill(COLORS.accentBright);
+
+  doc
+    .font("SemiBold")
+    .fontSize(8.7)
+    .fillColor(COLORS.dark)
+    .text(certification.name, MARGIN_X + 14, y + 8, {
+      width: innerWidth,
+      lineGap: 0.8,
+    });
+
+  doc
+    .font("Regular")
+    .fontSize(7.7)
+    .fillColor(COLORS.muted)
+    .text(details, MARGIN_X + 14, doc.y + 2.2, {
+      width: innerWidth,
+      lineGap: 0.8,
+    });
+
+  doc
+    .font("Medium")
+    .fontSize(7.5)
+    .fillColor(COLORS.cyan)
+    .text(
+      `${certification.issuer} · ${certification.instructor} · ${certification.credentialUrl}`,
+      MARGIN_X + 14,
+      doc.y + 2.2,
+      {
+        width: innerWidth,
+        lineBreak: false,
+        link: certification.credentialUrl,
+      },
+    );
+
+  doc.y = y + boxHeight + 5;
+}
+
 // First-page cinematic header.
 doc.rect(0, 0, PAGE_WIDTH, 118).fill(COLORS.header);
 doc.rect(0, 0, 8, 118).fill(COLORS.accentBright);
@@ -367,6 +433,9 @@ portfolioB.experience.forEach(experienceItem);
 
 sectionHeading("04", "Selected Projects");
 portfolioB.projects.forEach(projectItem);
+
+sectionHeading("05", "Certifications");
+portfolioB.certifications.forEach(certificationItem);
 
 
 const { count } = doc.bufferedPageRange();

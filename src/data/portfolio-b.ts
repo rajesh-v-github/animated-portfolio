@@ -229,6 +229,18 @@ export const portfolioB = {
     },
   ],
 
+  certifications: [
+    {
+      name: "Complete Python Bootcamp: Go from zero to hero in Python 3",
+      issuer: "Udemy",
+      instructor: "Jose Portilla",
+      completed: "December 2018",
+      durationHours: 24,
+      credentialId: "UC-ZZ0K03VY",
+      credentialUrl: "https://ude.my/UC-ZZ0K03VY",
+    },
+  ],
+
   experience: [
     {
       id: "soranotech-open-source",
