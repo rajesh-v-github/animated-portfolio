@@ -8,6 +8,7 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Award,
   Boxes,
   Check,
   Cloud,
@@ -17,6 +18,7 @@ import {
   Download,
   ExternalLink,
   GitBranch,
+  GraduationCap,
   Layers,
   Mail,
   MapPin,
@@ -29,6 +31,7 @@ import {
 } from "lucide-react";
 
 import DeliveryValidationCard from "@/components/portfolio-b/DeliveryValidationCard";
+import { LinkedInIcon } from "@/components/ui/icons";
 import { portfolioB } from "@/data/portfolio-b";
 
 const NeuralNetworkCanvas = dynamic(
@@ -241,6 +244,15 @@ export default function PortfolioBExperience() {
                 >
                   <GitBranch className="h-3.5 w-3.5" />
                   github.com/rajesh-v-github
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-cyan-200"
+                >
+                  <LinkedInIcon className="h-3.5 w-3.5" />
+                  linkedin.com/in/rajeshvuppula
                 </a>
               </div>
             </motion.div>
@@ -514,63 +526,196 @@ export default function PortfolioBExperience() {
             >
               <SectionHeading
                 eyebrow="Selected work"
-                title="Products, platforms, and modernization."
-                description="A selection of open-source product work and enterprise engineering initiatives."
+                title="Personal and professional projects."
+                description="Independently built products alongside enterprise engineering initiatives delivered across commerce platforms, client websites, and migrations."
               />
             </motion.div>
 
-            <div className="mt-12 grid gap-5 lg:grid-cols-3">
-              {portfolioB.projects.map((project, index) => (
-                <motion.article
-                  key={project.id}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.2 }}
-                  variants={reveal}
-                  custom={index * 0.06}
-                  whileHover={{ y: -6, scale: 1.012 }}
-                  className="b-glass b-gloss b-gloss-violet group flex flex-col rounded-2xl p-6 transition-all hover:border-violet-300/35"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-full border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-cyan-200">
-                      {project.type}
+            <div className="mt-12 space-y-14">
+              {[
+                {
+                  key: "personal",
+                  label: "Personal projects",
+                  note: "Products designed, built, and shipped independently.",
+                  items: portfolioB.projects.filter(
+                    (project) => project.category === "personal",
+                  ),
+                },
+                {
+                  key: "professional",
+                  label: "Professional projects",
+                  note: "Engineering initiatives delivered for enterprise clients and platforms.",
+                  items: portfolioB.projects.filter(
+                    (project) => project.category === "professional",
+                  ),
+                },
+              ].map((group) => (
+                <div key={group.key}>
+                  <div className="flex items-center gap-4">
+                    <span className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-300">
+                      {group.label}
                     </span>
-                    <span className="text-xs text-slate-500">{project.year}</span>
+                    <span className="h-px flex-1 bg-gradient-to-r from-cyan-300/40 to-transparent" />
                   </div>
-                  <h3 className="mt-6 text-xl font-semibold text-white">{project.name}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                    {project.description}
+                  <p className="mt-3 max-w-2xl text-sm text-slate-400">
+                    {group.note}
                   </p>
-                  <ul className="mt-5 flex-1 space-y-2.5">
-                    {project.highlights.map((highlight) => (
-                      <li
-                        key={highlight}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-300"
+
+                  <div className="mt-7 grid gap-5 lg:grid-cols-3">
+                    {group.items.map((project, index) => (
+                      <motion.article
+                        key={project.id}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.2 }}
+                        variants={reveal}
+                        custom={index * 0.06}
+                        whileHover={{ y: -6, scale: 1.012 }}
+                        className="b-glass b-gloss b-gloss-violet group flex flex-col rounded-2xl p-6 transition-all hover:border-violet-300/35"
                       >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />
-                        {highlight}
-                      </li>
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="rounded-full border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-cyan-200">
+                            {project.type}
+                          </span>
+                          <span className="text-xs text-slate-500">
+                            {project.year}
+                          </span>
+                        </div>
+                        <h3 className="mt-6 text-xl font-semibold text-white">
+                          {project.name}
+                        </h3>
+                        <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                          {project.description}
+                        </p>
+                        <ul className="mt-5 flex-1 space-y-2.5">
+                          {project.highlights.map((highlight) => (
+                            <li
+                              key={highlight}
+                              className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-300"
+                            >
+                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />
+                              {highlight}
+                            </li>
+                          ))}
+                        </ul>
+                        {project.links.length > 0 ? (
+                          <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
+                            {project.links.map((link) => (
+                              <a
+                                key={link.url}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="b-gloss b-gloss-cyan inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-cyan-300/35 hover:text-cyan-100"
+                              >
+                                {link.label}
+                                <ExternalLink className="h-3 w-3" />
+                              </a>
+                            ))}
+                          </div>
+                        ) : null}
+                      </motion.article>
                     ))}
-                  </ul>
-                  {project.links.length > 0 ? (
-                    <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
-                      {project.links.map((link) => (
-                        <a
-                          key={link.url}
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="b-gloss b-gloss-cyan inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-cyan-300/35 hover:text-cyan-100"
-                        >
-                          {link.label}
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      ))}
-                    </div>
-                  ) : null}
-                </motion.article>
+                  </div>
+                </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section
+          id="education"
+          className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28"
+        >
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={reveal}
+          >
+            <SectionHeading
+              eyebrow="Education & Certifications"
+              title="Academic foundation."
+              description="Postgraduate and undergraduate studies in computer applications and science, complemented by professional certification."
+            />
+          </motion.div>
+
+          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+            {portfolioB.education.map((item, index) => (
+              <motion.article
+                key={item.id}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={reveal}
+                custom={index * 0.06}
+                whileHover={{ y: -6, scale: 1.012 }}
+                className="b-glass b-gloss b-gloss-violet flex flex-col rounded-2xl p-6 transition-all hover:border-violet-300/35"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="rounded-full border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-cyan-200">
+                    Degree
+                  </span>
+                  <span className="text-xs text-slate-500">{item.year}</span>
+                </div>
+                <span className="mt-6 flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-300/10 text-cyan-300">
+                  <GraduationCap className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-semibold leading-snug text-white sm:text-xl">
+                  {item.degree}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  {item.institution}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                  {item.university}
+                </p>
+              </motion.article>
+            ))}
+
+            {portfolioB.certifications.map((certification, index) => (
+              <motion.article
+                key={certification.credentialId}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={reveal}
+                custom={(index + 2) * 0.06}
+                whileHover={{ y: -6, scale: 1.012 }}
+                className="b-glass b-gloss b-gloss-violet flex flex-col rounded-2xl p-6 transition-all hover:border-violet-300/35"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="rounded-full border border-violet-300/15 bg-violet-300/5 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-violet-200">
+                    Certification
+                  </span>
+                  <span className="text-xs text-slate-500">
+                    {certification.completed}
+                  </span>
+                </div>
+                <span className="mt-6 flex h-11 w-11 items-center justify-center rounded-xl bg-violet-400/10 text-violet-300">
+                  <Award className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-semibold leading-snug text-white sm:text-xl">
+                  {certification.name}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  {certification.issuer} · {certification.instructor}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-slate-400">
+                  {certification.durationHours} hours · Certificate no.{" "}
+                  {certification.credentialId}
+                </p>
+                <a
+                  href={certification.credentialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="b-gloss b-gloss-cyan mt-5 inline-flex items-center gap-1.5 self-start rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-violet-300/35 hover:text-violet-100"
+                >
+                  View credential
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </motion.article>
+            ))}
           </div>
         </section>
 
@@ -689,6 +834,26 @@ export default function PortfolioBExperience() {
                         GitHub
                       </span>
                       <span className="mt-1 block text-sm text-slate-200">rajesh-v-github</span>
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-slate-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cyan-300" />
+                </a>
+
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="b-gloss b-gloss-violet group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 transition-colors hover:border-violet-300/35 hover:bg-violet-300/5"
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-400/10 text-sky-300">
+                      <LinkedInIcon className="h-4 w-4" />
+                    </span>
+                    <span>
+                      <span className="block text-[10px] uppercase tracking-[0.16em] text-slate-500">
+                        LinkedIn
+                      </span>
+                      <span className="mt-1 block text-sm text-slate-200">rajeshvuppula</span>
                     </span>
                   </span>
                   <ArrowUpRight className="h-4 w-4 text-slate-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cyan-300" />

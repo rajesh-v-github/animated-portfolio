@@ -174,6 +174,8 @@ Regenerate the Portfolio B PDF after changing its data:
 npm run resume:generate:b
 ```
 
+> **Note:** `public/Rajesh-Vuppula-Resume.pdf` currently holds the official uploaded resume. Running `npm run resume:generate:b` overwrites it with a PDF generated from `src/data/portfolio-b.ts`. Keep a backup of the official file if you may need to restore it.
+
 Site A content remains in `src/data/portfolio.ts` and `src/components/cinematic/`.
 
 ## Production

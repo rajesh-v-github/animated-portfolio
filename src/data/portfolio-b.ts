@@ -30,6 +30,7 @@ export const portfolioB = {
     email: "rajeshhitek18@gmail.com",
     emailHref: "mailto:rajeshhitek18@gmail.com",
     github: "https://github.com/rajesh-v-github",
+    linkedin: "https://www.linkedin.com/in/rajeshvuppula",
     resumeUrl: "/Rajesh-Vuppula-Resume.pdf",
     photoUrl: "/rajesh-vuppula.jpg",
     heroSummary:
@@ -49,6 +50,7 @@ export const portfolioB = {
     { label: "Expertise", href: "#expertise" },
     { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
+    { label: "Education", href: "#education" },
     { label: "Leadership", href: "#leadership" },
     { label: "Contact", href: "#contact" },
   ],
@@ -229,6 +231,24 @@ export const portfolioB = {
     },
   ],
 
+  education: [
+    {
+      id: "mca",
+      degree: "Master of Computer Applications (MCA)",
+      institution: "Balaji Institute of Technology & Science, Warangal",
+      university: "Jawaharlal Nehru Technological University (JNTU), Hyderabad",
+      year: "2012",
+    },
+    {
+      id: "bsc",
+      degree:
+        "Bachelor of Science (B.Sc.) — Mathematics, Physics & Computer Science",
+      institution: "SVS Degree & PG College, Hanamkonda, Warangal",
+      university: "Kakatiya University",
+      year: "2009",
+    },
+  ],
+
   certifications: [
     {
       name: "Complete Python Bootcamp: Go from zero to hero in Python 3",
@@ -378,17 +398,36 @@ export const portfolioB = {
 
   projects: [
     {
-      id: "ai-commerce",
-      name: "AI Commerce Platform",
-      type: "Open-source full-stack product",
+      id: "resumemuseai",
+      category: "personal",
+      name: "ResumeMuseAI",
+      type: "AI resume builder",
       year: "2026",
       description:
-        "An AI-powered e-commerce platform with separate customer, admin, and support experiences.",
+        "A 100% free resume builder for creating, managing, and exporting resumes in the browser, with no sign-in or registration.",
       highlights: [
-        "Python 3.13 backend with AI tool integration",
-        "React customer storefront",
-        "Restricted admin and support portals",
-        "Deployed on Vercel",
+        "Independently designed, built, and launched as a live web application",
+        "21 templates with PDF and DOCX export",
+        "Guided creation with live preview and multiple versions saved on-device",
+        "DOCX/ODT import plus AI wording and job-description tailoring suggestions applied after user review",
+      ],
+      links: [
+        { label: "Live site", url: "https://resumemuseai.vercel.app/" },
+      ],
+    },
+    {
+      id: "ai-commerce",
+      category: "personal",
+      name: "OfficeGear — AI Commerce Platform",
+      type: "Open-source proof of concept",
+      year: "2026",
+      description:
+        "An AI-powered e-commerce platform built for a prospective client project, with customer, admin, and support areas.",
+      highlights: [
+        "Python backend with AI tool integration for ticket insights and support-reply drafting",
+        "React customer storefront covering catalog, cart, demo checkout, and order status",
+        "Access-restricted admin and support portals",
+        "Frontend and backend deployed on Vercel",
       ],
       links: [
         { label: "Storefront", url: "https://soranogear-ai-commerce.vercel.app/" },
@@ -398,16 +437,17 @@ export const portfolioB = {
     },
     {
       id: "animated-portfolio",
+      category: "personal",
       name: "Cinematic 3D Portfolio",
       type: "React + React Three Fiber",
       year: "2026",
       description:
-        "A premium animated portfolio experience combining WebGL, motion design, and a structured professional narrative.",
+        "An animated portfolio combining WebGL, motion design, and a structured professional narrative.",
       highlights: [
-        "React Three Fiber cinematic background",
-        "Framer Motion interactions",
-        "Responsive, accessible presentation",
-        "Domain-aware multi-portfolio architecture",
+        "React Three Fiber cinematic 3D background",
+        "Framer Motion interface animations",
+        "Responsive, accessible interface that respects reduced-motion settings",
+        "Domain-aware architecture that serves multiple portfolios from one codebase",
       ],
       links: [
         {
@@ -418,16 +458,50 @@ export const portfolioB = {
     },
     {
       id: "enterprise-commerce",
+      category: "professional",
       name: "Enterprise Commerce Modernization",
       type: "Java · Kibo · React · AWS",
       year: "2020 – 2026",
       description:
         "Modernization of a large commerce platform spanning legacy Kibo, Kibo UCP, React/Next.js storefronts, and serverless backend jobs.",
       highlights: [
-        "Legacy platform migration",
-        "React/Next.js client websites",
-        "AWS Lambda and Serverless jobs",
-        "Builder.io and Arc.js integration",
+        "Led full-stack delivery across legacy Kibo, Kibo UCP, and React/Next.js storefronts",
+        "React and Next.js development of new client websites deployed on Vercel",
+        "Java utilities and AWS Lambda jobs for inventory, order, and fulfillment data",
+        "Migration from legacy Kibo toward Kibo UCP with Arc.js backend actions",
+        "Builder.io CMS content and Bronto/Klaviyo email templates",
+      ],
+      links: [],
+    },
+    {
+      id: "client-websites",
+      category: "professional",
+      name: "React & Next.js Client Websites",
+      type: "React · Next.js · Vercel",
+      year: "2020 – 2026",
+      description:
+        "Led React/Next.js development of new client websites, from reusable component systems to production deployment.",
+      highlights: [
+        "Reusable, component-based React interfaces with Builder.io CMS content",
+        "Node.js backend services and custom routes integrated with web frontends",
+        "Transactional and marketing email templates using Bronto and Klaviyo",
+        "Production deployments on Vercel",
+      ],
+      links: [],
+    },
+    {
+      id: "atg-mozu-migration",
+      category: "professional",
+      name: "Commerce Migration & Digital Workflows",
+      type: "Java · ATG · Mozu · JMS",
+      year: "2015 – 2020",
+      description:
+        "Migrated a commerce application from Oracle ATG to Mozu while delivering backend services and digital content workflows.",
+      highlights: [
+        "Migrated the commerce application from Oracle ATG to the Mozu platform",
+        "Backend services across inventory, fulfillment, and order domains",
+        "Storefronts built with Node.js and Hypr templating",
+        "Digital image processing workflows and JMS asynchronous integrations",
       ],
       links: [],
     },
