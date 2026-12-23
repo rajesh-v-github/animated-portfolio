@@ -13,7 +13,7 @@ export const portfolioB = {
     url: process.env.NEXT_PUBLIC_SITE_B_URL ?? "",
     title: "Rajesh Vuppula - Tech Lead & Developer",
     description:
-      "Portfolio of Rajesh Vuppula, a Technology Lead with 15+ years of experience across enterprise Java platforms, React and Next.js, AWS cloud architecture, commerce systems, and engineering leadership.",
+      "Portfolio of Rajesh Vuppula, a Technology Lead with 14+ years of experience across enterprise Java platforms, React and Next.js, AWS cloud architecture, commerce systems, and engineering leadership.",
   },
 
   profile: {
@@ -34,9 +34,9 @@ export const portfolioB = {
     resumeUrl: "/Rajesh-Vuppula-Resume.pdf",
     photoUrl: "/rajesh-vuppula.jpg",
     heroSummary:
-      "Technology leader with 15+ years of experience engineering scalable enterprise platforms, modernizing commerce systems, and leading full-stack delivery across Java, React, Next.js, and AWS.",
+      "Technology leader with 14+ years of experience engineering scalable enterprise platforms, modernizing commerce systems, and leading full-stack delivery across Java, React, Next.js, and AWS.",
     summary:
-      "Technology Lead with 15+ years of experience across enterprise Java/J2EE platforms, React and Next.js applications, AWS cloud services, commerce modernization, and technical leadership. Experienced in translating complex business requirements into maintainable architectures, leading cross-functional delivery, and building reliable systems that scale.",
+      "Technology Lead with 14+ years of experience across enterprise Java/J2EE platforms, React and Next.js applications, AWS cloud services, commerce modernization, and technical leadership. Experienced in translating complex business requirements into maintainable architectures, leading cross-functional delivery, and building reliable systems that scale.",
     focusAreas: [
       "Enterprise architecture",
       "Cloud & serverless",
@@ -57,7 +57,7 @@ export const portfolioB = {
 
   metrics: [
     {
-      value: "15+",
+      value: "14+",
       label: "Years of experience",
       description: "Enterprise software, commerce platforms, and full-stack delivery.",
     },

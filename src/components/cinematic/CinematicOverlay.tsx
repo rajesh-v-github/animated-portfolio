@@ -65,7 +65,7 @@ const chapters = [
 
 const executiveKpis = [
   { label: "Years of Experience", value: "10+", sub: "Enterprise QA & Leadership", color: "from-cyan-400 to-blue-500" },
-  { label: "Projects Delivered", value: "15+", sub: "Mission-Critical Releases", color: "from-purple-400 to-pink-500" },
+  { label: "Projects Delivered", value: "14+", sub: "Mission-Critical Releases", color: "from-purple-400 to-pink-500" },
   { label: "Automation & Regression", value: "95%", sub: "Release Confidence", color: "from-emerald-400 to-cyan-500" },
   { label: "Defects Investigated", value: "1,000+", sub: "Root-Cause Driven", color: "from-amber-400 to-orange-500" },
   { label: "Tools Mastered", value: "18+", sub: "QA, ALM & DevOps Stack", color: "from-blue-400 to-indigo-500" },
