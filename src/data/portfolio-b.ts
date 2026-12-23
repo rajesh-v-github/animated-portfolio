@@ -430,9 +430,9 @@ export const portfolioB = {
         "Frontend and backend deployed on Vercel",
       ],
       links: [
-        { label: "Storefront", url: "https://soranogear-ai-commerce.vercel.app/" },
-        { label: "Admin", url: "https://soranogear-ai-commerce.vercel.app/admin" },
-        { label: "Support", url: "https://soranogear-ai-commerce.vercel.app/support" },
+        { label: "Storefront", url: "https://officegear-ai-commerce.vercel.app/" },
+        { label: "Admin", url: "https://officegear-ai-commerce.vercel.app/admin" },
+        { label: "Support", url: "https://officegear-ai-commerce.vercel.app/support" },
       ],
     },
     {
