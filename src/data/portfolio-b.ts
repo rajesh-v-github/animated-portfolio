@@ -24,7 +24,7 @@ export const portfolioB = {
     title: "Tech Lead — Java/J2EE & React/NextJS",
     roleLine: "Technology Lead · Enterprise Java · React/Next.js · AWS",
     location: "Hyderabad, India",
-    yearsOfExperience: 15,
+    yearsOfExperience: 14,
     phone: "+91-8019100196",
     phoneHref: "tel:+918019100196",
     email: "rajeshhitek18@gmail.com",
