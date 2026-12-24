@@ -293,7 +293,7 @@ export default function PortfolioBExperience() {
               </div>
               <div className="absolute -right-3 top-8 hidden rounded-2xl border border-white/10 bg-[#070316]/80 px-4 py-3 shadow-xl backdrop-blur-xl sm:block">
                 <p className="text-[10px] uppercase tracking-[0.18em] text-slate-400">Experience</p>
-                <p className="mt-1 text-lg font-semibold text-cyan-200">15+ years</p>
+                <p className="mt-1 text-lg font-semibold text-cyan-200">14+ years</p>
               </div>
             </motion.div>
 
