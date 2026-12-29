@@ -53,7 +53,7 @@ const reveal = {
   }),
 };
 
-const expertiseIcons = [Code2, Layers, Cloud, Boxes, Database, Workflow];
+const expertiseIcons = [Code2, Layers, Boxes, Workflow, Cloud, Database];
 
 function SectionHeading({
   eyebrow,
@@ -178,7 +178,7 @@ export default function PortfolioBExperience() {
             >
               <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/5 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200 sm:text-xs">
                 <Sparkles className="h-3.5 w-3.5" />
-                Technology Lead · Enterprise Software
+                Full Stack Engineering · Enterprise Commerce
               </div>
 
               <h1 className="mt-7 text-5xl font-semibold leading-[0.98] tracking-tight text-white sm:text-6xl xl:text-7xl">
@@ -281,7 +281,7 @@ export default function PortfolioBExperience() {
                       <div>
                         <p className="text-sm font-semibold text-white">{profile.name}</p>
                         <p className="mt-1 text-xs text-slate-400">
-                          Enterprise platforms · Cloud · Full-stack
+                          JavaScript · React/Next.js · Node.js
                         </p>
                       </div>
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cyan-300/10 text-cyan-300">
@@ -389,7 +389,7 @@ export default function PortfolioBExperience() {
               <SectionHeading
                 eyebrow="Expertise"
                 title="A full-stack foundation with enterprise depth."
-                description="Deep Java and commerce experience, extended by modern React, cloud, and AI product development."
+                description="JavaScript, React.js, Next.js, and Node.js first, on a foundation of enterprise Java and commerce platforms."
               />
             </motion.div>
 
@@ -447,7 +447,7 @@ export default function PortfolioBExperience() {
             <SectionHeading
               eyebrow="Experience"
               title="A career built from systems thinking."
-              description="From production support and Java engineering to commerce modernization, cloud delivery, and technical leadership."
+              description="From production support and Java engineering to React.js, Next.js, and Node.js delivery, commerce modernization, cloud, and technical leadership."
             />
           </motion.div>
 
