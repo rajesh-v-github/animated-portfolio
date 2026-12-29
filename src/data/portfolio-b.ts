@@ -11,9 +11,9 @@ export const portfolioB = {
 
   siteConfig: {
     url: process.env.NEXT_PUBLIC_SITE_B_URL ?? "",
-    title: "Rajesh Vuppula - Tech Lead & Developer",
+    title: "Rajesh Vuppula - Tech Lead & Full Stack Engineer",
     description:
-      "Portfolio of Rajesh Vuppula, a Technology Lead with 14+ years of experience across enterprise Java platforms, React and Next.js, AWS cloud architecture, commerce systems, and engineering leadership.",
+      "Portfolio of Rajesh Vuppula, a Tech Lead – Full Stack Engineer with 14+ years of software development and enterprise technology experience across JavaScript, React.js, Next.js, and Node.js, with enterprise depth in Java/J2EE, Oracle ATG, and Kibo Commerce (Mozu).",
   },
 
   profile: {
@@ -21,8 +21,9 @@ export const portfolioB = {
     firstName: "Rajesh",
     lastName: "Vuppula",
     initials: "RV",
-    title: "Tech Lead — Java/J2EE & React/NextJS",
-    roleLine: "Technology Lead · Enterprise Java · React/Next.js · AWS",
+    title: "Tech Lead – Full Stack Engineer",
+    roleLine:
+      "Tech Lead – Full Stack Engineer · JavaScript · React/Next.js · Node.js · Java · Enterprise Commerce",
     location: "Hyderabad, India",
     yearsOfExperience: 14,
     phone: "+91-8019100196",
@@ -34,13 +35,13 @@ export const portfolioB = {
     resumeUrl: "/Rajesh-Vuppula-Resume.pdf",
     photoUrl: "/rajesh-vuppula.jpg",
     heroSummary:
-      "Technology leader with 14+ years of experience engineering scalable enterprise platforms, modernizing commerce systems, and leading full-stack delivery across Java, React, Next.js, and AWS.",
+      "Tech Lead – Full Stack Engineer with 14+ years of software development and enterprise technology experience, building React and Next.js storefronts and Node.js backends, with enterprise depth in Java/J2EE, Oracle ATG, and Kibo Commerce (Mozu).",
     summary:
-      "Technology Lead with 14+ years of experience across enterprise Java/J2EE platforms, React and Next.js applications, AWS cloud services, commerce modernization, and technical leadership. Experienced in translating complex business requirements into maintainable architectures, leading cross-functional delivery, and building reliable systems that scale.",
+      "Tech Lead – Full Stack Engineer with 14+ years of software development and enterprise technology experience across JavaScript, React.js, Next.js, and Node.js, with additional enterprise depth in Java/J2EE, Oracle ATG, and Kibo Commerce (Mozu). Experienced in translating complex business requirements into maintainable architectures, leading cross-functional delivery, and building reliable commerce systems that scale.",
     focusAreas: [
-      "Enterprise architecture",
-      "Cloud & serverless",
-      "Full-stack engineering",
+      "JavaScript & React/Next.js",
+      "Node.js & headless commerce",
+      "Enterprise Java/J2EE",
       "Technical leadership",
     ],
   },
@@ -59,7 +60,8 @@ export const portfolioB = {
     {
       value: "14+",
       label: "Years of experience",
-      description: "Enterprise software, commerce platforms, and full-stack delivery.",
+      description:
+        "Software development and enterprise technology across commerce platforms and full-stack delivery.",
     },
     {
       value: "5",
@@ -110,7 +112,7 @@ export const portfolioB = {
     eyebrow: "About",
     title: "Engineering clarity for complex enterprise systems.",
     paragraphs: [
-      "I am a Technology Lead with a strong foundation in Java/J2EE and more than a decade of experience building and supporting enterprise applications. My work spans Unix production support, Spring-based platforms, digital asset workflows, global commerce systems, and modern React/Next.js applications.",
+      "I am a Tech Lead – Full Stack Engineer with 14+ years of software development and enterprise technology experience, working primarily with JavaScript, React.js, Next.js, and Node.js. My foundation runs deeper than the current stack: Unix production support, Java/J2EE and Spring-based platforms, digital asset workflows, and enterprise commerce systems built on Oracle ATG and Kibo Commerce (Mozu).",
       "I enjoy working at the intersection of architecture and delivery: understanding business rules, designing maintainable solutions, mentoring engineers, and guiding applications from legacy foundations toward cloud-native and modern web platforms.",
       "In recent years, my focus has expanded to AWS Lambda, Serverless framework, Vercel, React Three Fiber, AI-assisted development, and open-source product building—while keeping reliability, scalability, and team enablement at the center.",
     ],
@@ -118,7 +120,7 @@ export const portfolioB = {
       {
         title: "Architecture & System Design",
         description:
-          "Designing maintainable Java services, integration layers, commerce workflows, and modern full-stack applications.",
+          "Designing maintainable Node.js and React/Next.js applications, integration layers, commerce workflows, and enterprise Java services.",
       },
       {
         title: "Cloud & Platform Engineering",
@@ -140,9 +142,25 @@ export const portfolioB = {
 
   expertise: [
     {
-      id: "languages",
-      label: "Languages & Frameworks",
-      tagline: "Strong Java foundation with modern full-stack range.",
+      id: "primary",
+      label: "Primary Technology Stack",
+      tagline: "The day-to-day stack for storefronts, services, and web products.",
+      skills: [
+        "JavaScript",
+        "React.js",
+        "Next.js",
+        "Node.js",
+        "HTML5",
+        "CSS",
+        "React Three Fiber",
+        "Framer Motion",
+        "Component-Based Architecture",
+      ],
+    },
+    {
+      id: "enterprise",
+      label: "Enterprise Technologies",
+      tagline: "Enterprise development background underneath the modern stack.",
       skills: [
         "Java",
         "J2EE",
@@ -150,23 +168,38 @@ export const portfolioB = {
         "Spring Boot",
         "Hibernate",
         "Microservices",
+        "JSP",
         "Python 3.13",
         "SQL",
       ],
     },
     {
-      id: "frontend",
-      label: "Web & Frontend",
-      tagline: "Enterprise UI, commerce storefronts, and cinematic web experiences.",
+      id: "platforms",
+      label: "Commerce Platforms",
+      tagline: "Mission-critical enterprise commerce systems across migrations.",
       skills: [
-        "React",
-        "Next.js",
-        "React Three Fiber",
-        "JavaScript",
-        "HTML5",
-        "CSS",
-        "Node.js",
+        "Oracle ATG",
+        "Kibo Commerce (Mozu)",
+        "Kibo UCP",
+        "Mozu Framework",
+        "Arc.js",
+        "Hypr Templates",
         "Builder.io",
+        "Bronto",
+        "Klaviyo",
+      ],
+    },
+    {
+      id: "domain",
+      label: "Domain & Leadership",
+      tagline: "Where 14+ years of engineering have been applied.",
+      skills: [
+        "Enterprise E-commerce",
+        "Headless Commerce",
+        "Multi-Storefront Architecture",
+        "System Design",
+        "Technical Leadership",
+        "Production Support",
       ],
     },
     {
@@ -182,27 +215,13 @@ export const portfolioB = {
         "Maven",
         "Ant",
         "Git/GitHub",
-      ],
-    },
-    {
-      id: "platforms",
-      label: "Platforms & Commerce",
-      tagline: "Deep experience with mission-critical enterprise commerce systems.",
-      skills: [
-        "Oracle ATG",
-        "Mozu",
-        "Kibo",
-        "Kibo UCP",
-        "Arc.js",
-        "Builder.io",
-        "Bronto",
-        "Klaviyo",
+        "Unix/Linux",
       ],
     },
     {
       id: "integration",
-      label: "Integration & Data",
-      tagline: "Reliable service integration across SOAP, REST, GraphQL, and databases.",
+      label: "Integration & Engineering",
+      tagline: "Reliable service integration and production-minded practices.",
       skills: [
         "REST",
         "SOAP/WSDL",
@@ -212,21 +231,10 @@ export const portfolioB = {
         "Oracle",
         "MySQL",
         "PL/SQL",
-      ],
-    },
-    {
-      id: "engineering",
-      label: "Engineering Practices",
-      tagline: "Production-minded engineering from requirements through support.",
-      skills: [
-        "System Design",
         "Agile/Scrum",
         "JUnit",
         "Log4j",
-        "Unix/Linux",
-        "Production Support",
         "Code Review",
-        "Technical Leadership",
       ],
     },
   ],
@@ -287,27 +295,31 @@ export const portfolioB = {
     {
       id: "soranotech-tech-lead",
       company: "Soranotech India Pvt Ltd.",
-      role: "Java/J2EE Developer · Technology Lead",
-      period: "Sept 2020 – Jul 2026",
+      role: "Tech Lead – Full Stack Engineer",
+      period: "Sept 2020 – Feb 2027",
       client: "Calendars",
       summary:
-        "Led development of modern client websites while supporting and modernizing a large enterprise commerce platform.",
+        "Hands-on lead developer: led developers and junior team members while actively contributing to development, delivering modern client storefronts and supporting a large enterprise commerce platform.",
       responsibilities: [
-        "Led development of new client websites using React and Next.js.",
+        "Led development of new client websites using JavaScript, React.js, and Next.js.",
+        "Helped transform client-provided React.js e-commerce application code into stable, customized, production-ready storefronts.",
         "Built reusable React components with Builder.io CMS integration.",
+        "Implemented Node.js custom routes and backend functionality deployed through Vercel.",
+        "Worked with Hypr templates, JavaScript, and Kibo/Mozu themes across storefront delivery.",
         "Developed Java utilities and AWS Lambda jobs for inventory, order, and fulfillment data.",
-        "Migrated the platform from legacy Kibo toward Kibo UCP and configured Arc.js backend actions.",
-        "Implemented Node.js custom routes and deployed Next.js applications through Vercel.",
+        "Contributed to migrating the platform from legacy Kibo toward Kibo UCP, with Arc.js backend actions configured alongside Kibo-certified specialists.",
         "Created transactional and marketing email templates using Bronto and Klaviyo.",
       ],
       technologies: [
-        "Java",
-        "React",
+        "JavaScript",
+        "React.js",
         "Next.js",
         "Node.js",
+        "Kibo Commerce (Mozu)",
+        "Hypr Templates",
+        "Java",
         "AWS Lambda",
         "Serverless",
-        "Kibo",
         "Builder.io",
         "Vercel",
       ],
@@ -460,7 +472,7 @@ export const portfolioB = {
       id: "enterprise-commerce",
       category: "professional",
       name: "Enterprise Commerce Modernization",
-      type: "Java · Kibo · React · AWS",
+      type: "React · Next.js · Node.js · Java · Kibo · AWS",
       year: "2020 – 2026",
       description:
         "Modernization of a large commerce platform spanning legacy Kibo, Kibo UCP, React/Next.js storefronts, and serverless backend jobs.",
@@ -477,14 +489,14 @@ export const portfolioB = {
       id: "client-websites",
       category: "professional",
       name: "React & Next.js Client Websites",
-      type: "React · Next.js · Vercel",
+      type: "React.js · Next.js · Node.js · Vercel",
       year: "2020 – 2026",
       description:
-        "Led React/Next.js development of new client websites, from reusable component systems to production deployment.",
+        "Client-provided React.js e-commerce application code shaped into stable, customized, production-ready storefronts through restructuring, redesign, customization, and development.",
       highlights: [
+        "Storefronts: Snoozimals.com, Niquead.com, Go Toys and Games, and Attic Salt",
+        "React.js / Next.js frontends on shared Node.js backend functionality from the Calendars.com ecosystem",
         "Reusable, component-based React interfaces with Builder.io CMS content",
-        "Node.js backend services and custom routes integrated with web frontends",
-        "Transactional and marketing email templates using Bronto and Klaviyo",
         "Production deployments on Vercel",
       ],
       links: [],
@@ -529,6 +541,6 @@ export const portfolioB = {
     eyebrow: "Let’s build something scalable.",
     title: "Open to technology leadership and architecture opportunities.",
     description:
-      "If you are building enterprise platforms, modernizing commerce systems, or need technical leadership across Java, React, and AWS, let’s connect.",
+      "If you are building enterprise platforms, modernizing commerce systems, or need technical leadership across JavaScript, React.js, Next.js, and Node.js, let’s connect.",
   },
 };

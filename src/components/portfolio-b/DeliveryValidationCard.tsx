@@ -182,7 +182,7 @@ export default function DeliveryValidationCard() {
           />
         </div>
         <div className="mt-4 flex flex-wrap gap-1.5">
-          {["Java", "Spring", "AWS", "React", "Next.js"].map((item) => (
+          {["JavaScript", "React.js", "Next.js", "Node.js", "Java"].map((item) => (
             <span
               key={item}
               className="rounded-md border border-white/5 bg-white/[0.035] px-2 py-1 text-[10px] text-slate-400"
