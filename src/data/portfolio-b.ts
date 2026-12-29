@@ -23,7 +23,7 @@ export const portfolioB = {
     initials: "RV",
     title: "Tech Lead – Full Stack Engineer",
     roleLine:
-      "Tech Lead – Full Stack Engineer · JavaScript · React/Next.js · Node.js · Enterprise Commerce",
+      "Tech Lead – Full Stack Engineer · JavaScript · React/Next.js · Node.js · Java · Enterprise Commerce",
     location: "Hyderabad, India",
     yearsOfExperience: 14,
     phone: "+91-8019100196",
