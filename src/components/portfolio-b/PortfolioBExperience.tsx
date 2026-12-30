@@ -730,7 +730,7 @@ export default function PortfolioBExperience() {
               <SectionHeading
                 eyebrow="Leadership"
                 title="Technical leadership that stays close to the work."
-                description="I believe the strongest technology leaders combine architectural thinking with hands-on engineering empathy."
+                description="I believe the strongest technology leaders combine architectural thinking with hands-on engineering empathy. Hands-on Tech Lead mentoring a small team of 1–3 developers (max two at a time), including a senior peer and two juniors, through reviews and pairing."
               />
             </motion.div>
 
