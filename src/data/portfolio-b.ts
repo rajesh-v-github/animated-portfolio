@@ -357,7 +357,7 @@ export const portfolioB = {
       company: "Ebix Software India Pvt Ltd.",
       role: "Java/J2EE Developer",
       period: "June 2015 – Sept 2020",
-      client: "RR Donnelly",
+      client: "RR Donnelley & Sons",
       summary:
         "Engineered digital image processing workflows and asynchronous integrations for enterprise content platforms.",
       responsibilities: [
@@ -372,7 +372,7 @@ export const portfolioB = {
       company: "PB Systems India Pvt Ltd.",
       role: "Java/J2EE Developer",
       period: "Feb 2013 – May 2015",
-      client: "RR Donnelly",
+      client: "RR Donnelley & Sons",
       summary:
         "Built Spring-based enterprise applications with secure service integration and automated deployment practices.",
       responsibilities: [
@@ -399,7 +399,7 @@ export const portfolioB = {
       company: "PB Systems India Pvt Ltd.",
       role: "Production Support Engineer",
       period: "Apr 2012 – Feb 2013",
-      client: "RR Donnelly",
+      client: "RR Donnelley & Sons",
       summary:
         "Supported production Unix/Linux infrastructure and digital content workflows with a strong operational foundation.",
       responsibilities: [
