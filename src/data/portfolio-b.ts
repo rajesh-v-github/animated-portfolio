@@ -147,9 +147,11 @@ export const portfolioB = {
       tagline: "The day-to-day stack for storefronts, services, and web products.",
       skills: [
         "JavaScript",
+        "TypeScript",
         "React.js",
         "Next.js",
         "Node.js",
+        "GraphQL",
         "HTML5",
         "CSS",
         "React Three Fiber",
@@ -225,7 +227,6 @@ export const portfolioB = {
       skills: [
         "REST",
         "SOAP/WSDL",
-        "GraphQL",
         "JMS",
         "JDBC",
         "Oracle",
@@ -274,7 +275,7 @@ export const portfolioB = {
       id: "soranotech-open-source",
       company: "Soranotech India Pvt Ltd.",
       role: "Self-Learning & Open Source Projects",
-      period: "Aug 2026 – Present",
+      period: "July 2026 – Present",
       client: "Independent engineering",
       summary:
         "Building modern full-stack and cinematic web products while expanding practical AI, Python, React, and React Three Fiber experience.",
@@ -301,6 +302,7 @@ export const portfolioB = {
       summary:
         "Hands-on lead developer: led developers and junior team members while actively contributing to development, delivering modern client storefronts and supporting a large enterprise commerce platform.",
       responsibilities: [
+        "3,000+ products across Calendars.com and sister headless storefronts.",
         "Led development of new client websites using JavaScript, React.js, and Next.js.",
         "Helped transform client-provided React.js e-commerce application code into stable, customized, production-ready storefronts.",
         "Built reusable React components with Builder.io CMS integration.",
@@ -316,6 +318,7 @@ export const portfolioB = {
         "Next.js",
         "Node.js",
         "Kibo Commerce (Mozu)",
+        "TypeScript",
         "Hypr Templates",
         "Java",
         "AWS Lambda",
@@ -335,7 +338,7 @@ export const portfolioB = {
       responsibilities: [
         "Implemented services across inventory, fulfillment, and order domains.",
         "Migrated application technology from Oracle ATG to Mozu.",
-        "Built Node.js and Hyper Templating front-end experiences.",
+        "Built Node.js and Hypr templating front-end experiences.",
         "Identified and resolved application defects across commerce workflows.",
       ],
       technologies: [
@@ -478,6 +481,7 @@ export const portfolioB = {
         "Modernization of a large commerce platform spanning legacy Kibo, Kibo UCP, React/Next.js storefronts, and serverless backend jobs.",
       highlights: [
         "Led full-stack delivery across legacy Kibo, Kibo UCP, and React/Next.js storefronts",
+        "3,000+ products and thousands of orders/users across a multi-storefront headless architecture, including GA4, GTM, and Sift integrations",
         "React and Next.js development of new client websites deployed on Vercel",
         "Java utilities and AWS Lambda jobs for inventory, order, and fulfillment data",
         "Migration from legacy Kibo toward Kibo UCP with Arc.js backend actions",
