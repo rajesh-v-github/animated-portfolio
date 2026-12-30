@@ -147,9 +147,11 @@ export const portfolioB = {
       tagline: "The day-to-day stack for storefronts, services, and web products.",
       skills: [
         "JavaScript",
+        "TypeScript",
         "React.js",
         "Next.js",
         "Node.js",
+        "GraphQL",
         "HTML5",
         "CSS",
         "React Three Fiber",
@@ -225,7 +227,6 @@ export const portfolioB = {
       skills: [
         "REST",
         "SOAP/WSDL",
-        "GraphQL",
         "JMS",
         "JDBC",
         "Oracle",
@@ -274,7 +275,7 @@ export const portfolioB = {
       id: "soranotech-open-source",
       company: "Soranotech India Pvt Ltd.",
       role: "Self-Learning & Open Source Projects",
-      period: "Aug 2026 – Present",
+      period: "July 2026 – Present",
       client: "Independent engineering",
       summary:
         "Building modern full-stack and cinematic web products while expanding practical AI, Python, React, and React Three Fiber experience.",
@@ -316,6 +317,7 @@ export const portfolioB = {
         "Next.js",
         "Node.js",
         "Kibo Commerce (Mozu)",
+        "TypeScript",
         "Hypr Templates",
         "Java",
         "AWS Lambda",
@@ -335,7 +337,7 @@ export const portfolioB = {
       responsibilities: [
         "Implemented services across inventory, fulfillment, and order domains.",
         "Migrated application technology from Oracle ATG to Mozu.",
-        "Built Node.js and Hyper Templating front-end experiences.",
+        "Built Node.js and Hypr templating front-end experiences.",
         "Identified and resolved application defects across commerce workflows.",
       ],
       technologies: [
